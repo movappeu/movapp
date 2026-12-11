@@ -1,7 +1,7 @@
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import Image from 'next/legacy/image';
-import Link from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
 import { useRouter } from 'next/router';
 import { HEADER_NAVIGATION } from 'data/headerNavigation';
 import { getCountryVariant, Language, LOCALE_NAMES } from 'utils/locales';
@@ -30,7 +30,9 @@ export const Header = () => {
               return (
                 <li
                   key={name}
-                  className={`${activePage && 'border-b-2 border-b-primary-yellow'} hover:text-primary-yellow text-white mx-1 lg:mx-2 whitespace-nowrap`}
+                  className={`${
+                    activePage && 'border-b-2 border-b-primary-yellow'
+                  } hover:text-primary-yellow text-white mx-1 lg:mx-2 whitespace-nowrap`}
                 >
                   {submenu === undefined ? (
                     <Link href={link}>{t(name)}</Link>

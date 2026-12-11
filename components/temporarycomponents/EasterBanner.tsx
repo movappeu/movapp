@@ -4,7 +4,7 @@ import ColouredEggs from '../../public/icons/coloured-eggs.png';
 import EggsIcon from '../../public/icons/eggs-icon.svg';
 import DictionaryIcon from '../../public/icons/book.svg';
 import { getCountryVariant } from 'utils/locales';
-import Link from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
 
 const EasterBanner = () => {
   const { t } = useTranslation();

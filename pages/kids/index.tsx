@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import { useTranslation } from 'next-i18next';
 import React, { useMemo } from 'react';
 import { Button } from '../../components/basecomponents/Button';
@@ -20,7 +21,7 @@ const KidsSection = ({ dictionary }: InferGetStaticPropsType<typeof getStaticPro
   const kidsCategory = useMemo(() => getKidsCategory(dictionary), [dictionary]);
   const { currentLanguage } = useLanguage();
   const isUk = currentLanguage === 'uk';
-  const pdfUrl = isUk ? `/pdf/${getCountryVariant()}-omalovanky.pdf` : 'pdf/omalovanky.pdf';
+  const pdfUrl = withBasePath(isUk ? `/pdf/${getCountryVariant()}-omalovanky.pdf` : '/pdf/omalovanky.pdf');
 
   const plausible = usePlausible();
 
@@ -29,7 +30,7 @@ const KidsSection = ({ dictionary }: InferGetStaticPropsType<typeof getStaticPro
       <SEO
         title={t(`seo.kids_page_title.${getCountryVariant()}`)}
         description={t(`seo.kids_page_description.${getCountryVariant()}`)}
-        image="https://www.movapp.cz/icons/movapp-cover-kids.jpg"
+        image="/icons/movapp-cover-kids.jpg"
       />
       <div className="text-center sm:text-right pt-8 mr-0 sm:mr-16">
         <a

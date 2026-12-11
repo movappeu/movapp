@@ -32,7 +32,7 @@ If you want to help us, fill in the form at [cesko.digital/join](https://cesko.d
 
 ## Development
 
-The web is written in [Next.js](https://nextjs.org/) and hosted on [Vercel](https://vercel.com/). To run it locally:
+The web uses [Next.js](https://nextjs.org/) to build static HTML for GitHub Pages. To run it locally:
 
 ```bash
 git clone https://github.com/cesko-digital/movapp.git
@@ -56,22 +56,53 @@ npm run test:e2e
 
 To measure browser code coverage, set `MOVAPP_COVERAGE=1` on both commands. Cypress writes the HTML and JSON reports to `coverage/cypress`. The reports include browser code loaded during the run.
 
-Run the migration checks once per country variant. Set the same country variant in both terminals. The following commands test the Slovak variant.
+### Build and test the static site
+
+`npm run build` writes the complete site to `out/`. It generates the pages, legacy URL aliases, printable PDFs, sitemap, and country signpost. The build downloads dictionary and alphabet data from `data.movapp.eu` and uses Chromium to print the PDFs. Puppeteer installs a Chromium binary on supported platforms. Set `PUPPETEER_EXECUTABLE_PATH` to use an installed Chromium binary.
+
+`NEXT_PUBLIC_COUNTRY_VARIANT` selects `cs` (the default), `sk`, or `pl`. Each export has the selected language at the root and Ukrainian under `/uk`. Set `NEXT_PUBLIC_BASE_PATH` when the site uses a repository path, such as `/movapp`. Set `NEXT_PUBLIC_SITE_ORIGIN` to the public origin when it differs from the country domain.
+
+Run the browser checks against the exported files. The following example tests the Slovak variant at `/movapp`.
 
 ```bash
-NEXT_PUBLIC_COUNTRY_VARIANT=sk npm run dev:app
-NEXT_PUBLIC_COUNTRY_VARIANT=sk npm run test:e2e -- --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print}.cy.ts'
+NEXT_PUBLIC_COUNTRY_VARIANT=sk NEXT_PUBLIC_BASE_PATH=/movapp npm run build
+NEXT_PUBLIC_BASE_PATH=/movapp npm start
 ```
 
-To check an exported site, set `baseUrl` to its preview URL. Include the repository path if the site uses one. Run `print.cy.ts` with `--env checkPdfDownloads=true` after PDF generation. This checks the response type and the PDF file signature. Set `signpostUrl` in Cypress to test a hosted signpost. The signpost test uses the local HTML file by default.
-
-Run the visual comparisons with the Czech app and Cypress's bundled Electron on Linux. The baselines cover page layouts, mobile navigation, print layouts, and learning activities.
+In a second terminal:
 
 ```bash
+NEXT_PUBLIC_COUNTRY_VARIANT=sk CYPRESS_BASE_URL=http://127.0.0.1:3000/movapp \
+  npm run test:e2e -- --env 'checkPdfDownloads=true,signpostUrl=http://127.0.0.1:3000/movapp/singpost/' \
+  --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
+```
+
+For the Czech export at the root, run all end-to-end specs and the visual comparisons. The visual comparisons use Cypress's bundled Electron on Linux. The baselines cover page layouts, mobile navigation, print layouts, and learning activities.
+
+```bash
+npm run test:e2e -- --env checkPdfDownloads=true
 npm run test:visual
 ```
 
 If an intentional change affects a screenshot, run `npm run test:visual -- --env updateVisualBaselines=true` and review the PNG changes in `cypress/visual/baselines`. Pixel differences produce a diff image next to the current screenshot in `cypress/screenshots`.
+
+### GitHub Pages
+
+Run **Build and deploy Movapp to GitHub Pages** from the default branch. Each run builds all three country variants at their domain roots and uploads the `movapp-cs`, `movapp-sk`, and `movapp-pl` artifacts.
+
+Use a separate Pages repository for each country domain. Use the same source and workflow in each repository. Set the Pages source to **GitHub Actions**, configure the custom domain, and set the Actions repository variable `MOVAPP_PAGES_COUNTRY` to the corresponding value. [Set a GitHub Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+| `MOVAPP_PAGES_COUNTRY` | Custom domain |
+| --- | --- |
+| `cs` | `movapp.cz` or `www.movapp.cz` |
+| `sk` | `sk.movapp.eu` |
+| `pl` | `pl.movapp.eu` |
+
+The workflow checks the Pages domain and publishes the assigned country variant. Leave `MOVAPP_PAGES_COUNTRY` unset to build the artifacts without publishing.
+
+`vercel.json` disables automatic Vercel deployments from Git. GitHub Actions publishes the static site to GitHub Pages.
+
+GitHub Pages serves a single `404.html` with HTTP 404. The page selects Ukrainian in the browser for missing URLs under `/uk`. Existing aliases such as `/ua/dictionary` and `/raketa` use static redirect pages. Visitors select the site language through the URL or the language switch.
 
 If you have questions, [write to us on Slack](https://cesko-digital.slack.com/archives/C036GLKL7ME) or create an issue
 
@@ -94,9 +125,9 @@ If you have questions, [write to us on Slack](https://cesko-digital.slack.com/ar
   ...
   <p>{t('homepage.box_child_title')}</p>
   ```
-- **Language variants**: We use the `NEXT_PUBLIC_COUNTRY_VARIANT` environment variable to decide whether to build the Czech, Slovak or Polish variant of the site. See `locales.ts` for more details. When making changes, check that your code works in all language variants. The merge request pipeline automatically deploys the preview of each language variant.
+- **Language variants**: Use `NEXT_PUBLIC_COUNTRY_VARIANT` to build the Czech, Slovak, or Polish variant. See `utils/locales.ts`. The pull request workflow tests all three exports.
 
-- Language variant singpost is deployed separately from the main app using GitHub pages. See [docs/signpost-readme.md](docs/signpost-readme.md) for more details.
+- The country signpost is also available at `/singpost/` in each export. See [singpost/signpost-readme.md](singpost/signpost-readme.md).
 
 - **Data management**:
 
@@ -104,13 +135,7 @@ If you have questions, [write to us on Slack](https://cesko-digital.slack.com/ar
   - The data is pulled into the [movapp-data](https://github.com/cesko-digital/movapp-data) repository, enriched with sounds generated using Azure text-to-speech API and hosted on a CDN at [data.movapp.eu](data.movapp.eu)
   - This website, as well as mobile apps pull the data from the CDN.
 
-- **Generating PDFs**
-  - Pages donwloadable as PDFs have a `pdf.tsx` or `pdf/[param].tsx` file next to their `index.html`. This file contains the simplified print-friendly version of the page.
-    - Tip: Flexbox or CSS grid styling can result in ugly page break inside rows/elements. Prefer using tables, divs, paragraphs in combination with [break-inside](https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside) CSS rule to produce clean page breaks.  
-  - The page is generated during `npm run build` and then the `exportPdfs.ts` post-build script uses `pupeeteer` to turn the html file into a PDF a saves it in the `public/pdf` folder. See the script for implementation details.
-    - Warning: Always run always run post-build scripts with `"NODE_OPTIONS='--unhandled-rejections=strict'`. Otherwise, they can fail on Vercel without killing the build, blocking the build slot for other deployments before the Vercel's 45 min timeout. 
-  - The generated PDFs are not commited to git, but generated on Vercel with every deployment.
-  - The pdfs inside public folder are then accesible from regular Next pages: `<a href="/pdf/generatedFile".pdf>Download PDF</a>`
+- **Generating PDFs**: Print templates are under `pages/**/pdf/`. The `utils/exportPdfs.ts` script renders the exported templates with Chromium and writes the downloads to `out/pdf/`. Use [break-inside](https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside) to control page breaks in print templates.
 
 ## Contributions
 

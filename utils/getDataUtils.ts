@@ -4,6 +4,29 @@ import fetch from 'node-fetch';
 const BASE_API_URL = process.env.BASE_API_URL || 'https://data.movapp.eu';
 export const KIDS_CATEGORY_ID = 'recSHyEn6N0hAqUBp';
 
+const buildRequests = new Map<string, Promise<unknown>>();
+
+async function fetchData<T>(filename: string): Promise<T> {
+  const url = `${BASE_API_URL}/${filename}`;
+  const request = async () => {
+    const response = await fetch(url);
+    if (response.ok === false) throw new Error(`Movapp data request failed: ${response.status} ${url}`);
+    return (await response.json()) as T;
+  };
+  if (typeof window !== 'undefined' || process.env.NODE_ENV !== 'production') return request();
+
+  // All exported pages in a build worker use the same dictionary and alphabet data.
+  let pending = buildRequests.get(url);
+  if (!pending) {
+    pending = request().catch((error) => {
+      buildRequests.delete(url);
+      throw error;
+    });
+    buildRequests.set(url, pending);
+  }
+  return pending as Promise<T>;
+}
+
 /**
  * Dictionary
  * */
@@ -102,10 +125,7 @@ export const getPhraseById = (dictionaryObject: DictionaryDataObject, phraseId: 
   return new Phrase(dictionaryObject.phrases[phraseId]);
 };
 
-export const fetchRawDictionary = async (country?: CountryVariant): Promise<DictionaryDataObject> => {
-  const response = await fetch(`${BASE_API_URL}/uk-${country ?? getCountryVariant()}-dictionary.json`);
-  return (await response.json()) as DictionaryDataObject;
-};
+export const fetchRawDictionary = (country = getCountryVariant()) => fetchData<DictionaryDataObject>(`uk-${country}-dictionary.json`);
 
 export const fetchDictionary = async (country?: CountryVariant): Promise<DictionaryDataObject> => {
   const json = await fetchRawDictionary(country);
@@ -139,12 +159,6 @@ export interface AlphabetDataObject {
   data: Letter[];
 }
 
-export const fetchAlphabetUk = async (): Promise<AlphabetDataObject> => {
-  const response = await fetch(`${BASE_API_URL}/uk-${getCountryVariant()}-alphabet.json`);
-  return await response.json();
-};
+export const fetchAlphabetUk = () => fetchData<AlphabetDataObject>(`uk-${getCountryVariant()}-alphabet.json`);
 
-export const fetchAlphabetMain = async (): Promise<AlphabetDataObject> => {
-  const response = await fetch(`${BASE_API_URL}/${getCountryVariant()}-uk-alphabet.json`);
-  return (await response.json()) as AlphabetDataObject;
-};
+export const fetchAlphabetMain = () => fetchData<AlphabetDataObject>(`${getCountryVariant()}-uk-alphabet.json`);

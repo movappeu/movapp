@@ -2,7 +2,7 @@ import 'styles/globals.css';
 import 'styles/markdown.css';
 import type { AppProps } from 'next/app';
 import { Layout } from 'components/sections/Layout/Layout';
-import { appWithTranslation } from 'next-i18next';
+import { appWithTranslation, useTranslation } from 'next-i18next';
 import '@fontsource/roboto/900.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/700-italic.css';
@@ -16,9 +16,11 @@ import '@fontsource/source-sans-pro/600.css';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import PlausibleProvider from 'next-plausible';
+import { useEffect } from 'react';
 import { CountryVariant, getCountryVariant } from '../utils/locales';
+import { absoluteSiteUrl, localizePath } from 'utils/sitePaths';
+import KioskLayout from 'components/sections/Layout/KioskLayout';
 
-import KioskLayout from './kiosk/KioskLayout';
 export const PLAUSIBLE_DOMAINS: Record<CountryVariant, string> = {
   cs: 'movapp.cz, all.movapp.eu',
   sk: 'sk.movapp.eu, all.movapp.eu',
@@ -26,13 +28,23 @@ export const PLAUSIBLE_DOMAINS: Record<CountryVariant, string> = {
 };
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
-  const { locales, asPath } = useRouter();
-  const router = useRouter();
+  const { asPath, pathname } = useRouter();
+  const { i18n } = useTranslation();
+  const country = getCountryVariant();
+  useEffect(() => {
+    const setLanguage = (language: string) => {
+      document.documentElement.lang = language;
+    };
+    setLanguage(i18n.language ?? country);
+    i18n.on('languageChanged', setLanguage);
+    return () => i18n.off('languageChanged', setLanguage);
+  }, [country, i18n]);
+  const alternate = (language: CountryVariant | 'uk') => absoluteSiteUrl(localizePath(asPath.split(/[?#]/)[0], language));
 
   const wrapComponentWithLayout = () => {
-    if (router.asPath.includes('pdf')) {
+    if (pathname.split('/').includes('pdf')) {
       return <Component {...pageProps} />;
-    } else if (router.asPath.includes('kiosk')) {
+    } else if (/^\/(?:uk\/)?kiosk(?:\/|$)/.test(pathname)) {
       return (
         <KioskLayout>
           <Component {...pageProps} />
@@ -52,13 +64,12 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     // <PlausibleProvider ... trackLocalhost enabled>
     // But never commit it into main branch!
     // See docs https://www.npmjs.com/package/next-plausible for more
-    <PlausibleProvider domain={PLAUSIBLE_DOMAINS[getCountryVariant()]}>
+    <PlausibleProvider domain={PLAUSIBLE_DOMAINS[country]}>
       <Head>
         <meta name="apple-itunes-app" content="app-id=1617768476" />
-        <link rel="alternate" hrefLang="x-default" href={`https://www.movapp.cz${asPath}`} />
-        {locales?.map((locale, index) => {
-          return <link key={index} rel="alternate" hrefLang={locale} href={`https://www.movapp.cz/${locale}${asPath}`} />;
-        })}
+        <link rel="alternate" hrefLang="x-default" href={alternate(country)} />
+        <link rel="alternate" hrefLang={country} href={alternate(country)} />
+        <link rel="alternate" hrefLang="uk" href={alternate('uk')} />
       </Head>
       {wrapComponentWithLayout()}
     </PlausibleProvider>

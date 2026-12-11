@@ -1,0 +1,91 @@
+name: Build and deploy Movapp to GitHub Pages
+
+on: [workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Movapp (${{ matrix.country }})
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - country: cs
+            origin: https://www.movapp.cz
+            alternate-host: movapp.cz
+          - country: sk
+            origin: https://sk.movapp.eu
+          - country: pl
+            origin: https://pl.movapp.eu
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 18
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_COUNTRY_VARIANT: ${{ matrix.country }}
+          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_SITE_ORIGIN: ${{ matrix.origin }}
+      - name: Upload country export
+        uses: actions/upload-artifact@v4
+        with:
+          name: movapp-${{ matrix.country }}
+          path: out
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Read the Pages URL
+        if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Verify the country domain
+        if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_ORIGIN: ${{ matrix.origin }}
+          ALTERNATE_HOST: ${{ matrix.alternate-host }}
+        run: |
+          expected_host=${SITE_ORIGIN#https://}
+          if [[ -z "$PAGES_HOST" || -n "$PAGES_BASE_PATH" ]]; then
+            echo 'Configure Pages to use the root of the country domain.' >&2
+            exit 1
+          fi
+          if [[ "$PAGES_HOST" != "$expected_host" && "$PAGES_HOST" != "$ALTERNATE_HOST" ]]; then
+            echo "Configured Pages host $PAGES_HOST does not match $expected_host." >&2
+            exit 1
+          fi
+      - name: Upload assigned country to Pages
+        if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    if: contains(fromJSON('["cs", "sk", "pl"]'), vars.MOVAPP_PAGES_COUNTRY)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4

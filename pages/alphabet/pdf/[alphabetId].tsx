@@ -64,27 +64,9 @@ export const getStaticProps: GetStaticProps<{ alphabet: AlphabetDataObject }, Ur
 };
 
 export const getStaticPaths: GetStaticPaths<UrlParams> = () => {
-  return {
-    paths: [
-      {
-        params: { alphabetId: 'uk' },
-        locale: 'uk',
-      },
-      {
-        params: { alphabetId: 'uk' },
-        locale: getCountryVariant(),
-      },
-      {
-        params: { alphabetId: getCountryVariant() },
-        locale: 'uk',
-      },
-      {
-        params: { alphabetId: getCountryVariant() },
-        locale: getCountryVariant(),
-      },
-    ],
-    fallback: false,
-  };
+  const languages: Language[] = ['uk', getCountryVariant()];
+  const paths = languages.map((alphabetId) => ({ params: { alphabetId } }));
+  return { paths, fallback: false };
 };
 
 export default AlphabetPage;

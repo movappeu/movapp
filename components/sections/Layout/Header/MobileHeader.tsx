@@ -1,6 +1,6 @@
 import { useTranslation } from 'next-i18next';
 import Image from 'next/legacy/image';
-import Link from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { HEADER_NAVIGATION } from 'data/headerNavigation';

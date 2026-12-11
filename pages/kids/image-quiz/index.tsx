@@ -15,7 +15,7 @@ const ImageQuizSection = ({ dictionary }: InferGetStaticPropsType<typeof getStat
       <SEO
         title={t(`seo.kids_page_imagequiz_title.${getCountryVariant()}`)}
         description={t(`seo.kids_page_imagequiz_description.${getCountryVariant()}`)}
-        image="https://www.movapp.cz/icons/movapp-cover-kids.jpg"
+        image="/icons/movapp-cover-kids.jpg"
       />
       <article className="flex flex-col h-screen items-center space-y-4 py-4">
         <Quiz dictionary={dictionary} />

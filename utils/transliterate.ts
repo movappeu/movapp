@@ -13,7 +13,6 @@ const removePunctuation = (str: string) => str.replace('.', '').replace('?', '')
 export const translit = (subs: TranslitSubstitutionTable, text: string) => {
   let result = text;
   for (let i = 0; i < subs.length; i++) {
-    // Vercel's Node 14 does not support String.replaceAll(), so we must use a RegEx workaround
     result = result.replace(new RegExp(subs[i][0], 'g'), subs[i][1]);
   }
   return removePunctuation(result);

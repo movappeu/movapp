@@ -2,7 +2,6 @@ import { GetStaticProps, GetStaticPaths } from 'next';
 import dynamic from 'next/dynamic';
 import { ParsedUrlQuery } from 'querystring';
 import stories from 'data/stories';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { DictionaryDataObject, fetchDictionary } from '../../../utils/getDataUtils';
 
 /** Components */
@@ -20,7 +19,7 @@ import { Story } from '@types';
 import { getServerSideTranslations } from 'utils/localization';
 
 /** Data */
-import { GAMES, Game as GameType } from 'data/kiosk-games';
+import { GAMES } from 'data/kiosk-games';
 import Quiz from 'components/basecomponents/QuizGame/Quiz';
 
 interface GamePageParams extends ParsedUrlQuery {
@@ -49,17 +48,7 @@ const Game = ({ gameName, stories, dictionary }: GameProps) => {
 };
 
 export const getStaticPaths: GetStaticPaths<GamePageParams> = async () => {
-  const mainLanguage = process.env.NEXT_PUBLIC_COUNTRY_VARIANT ?? 'cs';
-  const LANGUAGES = [mainLanguage, 'uk'];
-
-  // We need to generate the paths for each locale
-  const paths = LANGUAGES.flatMap((locale) =>
-    GAMES.map((game: GameType) => ({
-      params: { name: game.name },
-      locale, // Include the locale in the path object
-    }))
-  );
-
+  const paths = GAMES.map(({ name }) => ({ params: { name } }));
   return { paths, fallback: false };
 };
 
@@ -75,7 +64,6 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
       gameName,
       stories,
       dictionary,
-      ...(await serverSideTranslations(locale ?? 'cs', ['common'])),
     },
   };
 };

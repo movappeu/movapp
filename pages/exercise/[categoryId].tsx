@@ -2,7 +2,7 @@ import React from 'react';
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 import { fetchDictionary } from 'utils/getDataUtils';
-import { Language, getCountryVariant } from 'utils/locales';
+import { getCountryVariant } from 'utils/locales';
 import SEO from 'components/basecomponents/SEO';
 import { useTranslation } from 'next-i18next';
 import { getServerSideTranslations } from 'utils/localization';
@@ -29,7 +29,7 @@ const ExerciseComponent = ({ categoryId }: InferGetStaticPropsType<typeof getSta
       <SEO
         title={t(`seo.exercise_page_title.${getCountryVariant()}`)}
         description={t(`seo.exercise_page_description.${getCountryVariant()}`)}
-        image="https://www.movapp.cz/icons/movapp-cover-kids.jpg"
+        image="/icons/movapp-cover-kids.jpg"
       />
       <div className="flex flex-wrap justify-center min-h-screen m-auto">
         <ExerciseOrchestrator categoryIds={[categoryId]} quickStart={quickStart === 'true'} />
@@ -40,24 +40,8 @@ const ExerciseComponent = ({ categoryId }: InferGetStaticPropsType<typeof getSta
 
 export const getStaticPaths: GetStaticPaths<UrlParams> = async () => {
   const dictionary = await fetchDictionary();
-  const paths: { params: { categoryId: string }; locale: Language }[] = [];
-  const categoriesIds = dictionary.categories.map((category) => category.id);
-
-  categoriesIds.forEach((id) => {
-    paths.push({
-      params: { categoryId: id },
-      locale: 'uk',
-    });
-    paths.push({
-      params: { categoryId: id },
-      locale: getCountryVariant(),
-    });
-  });
-
-  return {
-    paths,
-    fallback: false,
-  };
+  const paths = dictionary.categories.map(({ id }) => ({ params: { categoryId: id } }));
+  return { paths, fallback: false };
 };
 
 export const getStaticProps: GetStaticProps<{ categoryId: string }, UrlParams> = async ({ params, locale }) => {

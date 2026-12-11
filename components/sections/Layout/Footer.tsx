@@ -1,13 +1,9 @@
 import { SocialMedia } from 'components/basecomponents/SocialMedia';
+import Feedback from 'components/basecomponents/Feedback';
 import { FOOTER_NAVIGATION } from 'data/footerNavigation';
 import { useTranslation } from 'next-i18next';
-import dynamic from 'next/dynamic';
 import { getCountryVariant } from 'utils/locales';
 import { useLanguage } from 'utils/useLanguageHook';
-
-const Feedback = dynamic(() => import('../../basecomponents/Feedback'), {
-  ssr: false,
-});
 
 export const Footer = () => {
   const { t } = useTranslation();

@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import Image from 'next/legacy/image';
 
 type Props = {
@@ -8,7 +9,7 @@ export const SocialMedia = ({ className }: Props): JSX.Element => (
   <>
     {socialMedia.map(({ name, link, img }) => (
       <a key={name} href={link} target="_blank" rel="noreferrer" className={`ml-2 first:ml-0 ${className}`}>
-        <Image src={img} width={34} height={34} alt={name} />
+        <Image src={withBasePath(img)} width={34} height={34} alt={name} />
       </a>
     ))}
   </>

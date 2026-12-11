@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import { useTranslation, Trans } from 'next-i18next';
 import { getCountryVariant } from 'utils/locales';
 import { useLanguage } from 'utils/useLanguageHook';
@@ -84,7 +85,7 @@ const PartnerList = ({ partners }: PartnerListProps) => {
         <li key={partner.title} className={'w-36 my-5 xl:my-0 md:w-40 h-20 relative'}>
           <a href={partner.url} target="_blank" rel="noopener">
             <div className="relative w-full h-full">
-              <Image src={partner.logo} fill alt={partner.title} title={partner.title} className="object-contain" />
+              <Image src={withBasePath(partner.logo)} fill alt={partner.title} title={partner.title} className="object-contain" />
             </div>
           </a>
         </li>

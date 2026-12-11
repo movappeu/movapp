@@ -1,4 +1,5 @@
-import Link, { LinkProps } from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
+import type { LinkProps } from 'next/link';
 import React from 'react';
 import { Language } from 'utils/locales';
 

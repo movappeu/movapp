@@ -89,27 +89,8 @@ export const getStaticProps: GetStaticProps<{ dictionary: DictionaryDataObject }
 };
 
 export const getStaticPaths: GetStaticPaths<UrlParams> = () => {
-  return {
-    paths: [
-      {
-        params: { kidsDictionaryId: 'uk' },
-        locale: 'uk',
-      },
-      {
-        params: { kidsDictionaryId: 'uk' },
-        locale: getCountryVariant(),
-      },
-      {
-        params: { kidsDictionaryId: getCountryVariant() },
-        locale: 'uk',
-      },
-      {
-        params: { kidsDictionaryId: getCountryVariant() },
-        locale: getCountryVariant(),
-      },
-    ],
-    fallback: false,
-  };
+  const paths = ['uk', getCountryVariant()].map((kidsDictionaryId) => ({ params: { kidsDictionaryId } }));
+  return { paths, fallback: false };
 };
 
 export default KidsDictionaryPage;

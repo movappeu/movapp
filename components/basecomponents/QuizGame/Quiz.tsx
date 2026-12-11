@@ -6,6 +6,7 @@ import ImageContainer from 'components/basecomponents/QuizGame/ImageContainer';
 import { Phrase } from 'utils/getDataUtils';
 import { useLanguage } from 'utils/useLanguageHook';
 import { AudioPlayer } from 'utils/AudioPlayer';
+import { withBasePath } from 'utils/sitePaths';
 import { shuffle } from 'utils/collectionUtils';
 import { DictionaryDataObject, getKidsCategory } from 'utils/getDataUtils';
 import Confetti from './ConfetiAnimation';
@@ -53,7 +54,7 @@ const Quiz: FC<QuizProps> = ({ dictionary }) => {
 
   const playSounds = async (phrase: Phrase, correct: boolean) => {
     const [sound, category] = correct ? [Sound.Match, Category.good] : [Sound.DontMatch, Category.wrong];
-    await playAudio(sound);
+    await playAudio(withBasePath(sound));
     await playPhrase(phrase);
     return narrator(category).playCurrentLanguage();
   };

@@ -1,6 +1,7 @@
 'use client';
+import { withBasePath } from 'utils/sitePaths';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
 import Image from 'next/image';
 import stories from '../../../data/stories';
 import { useLanguage } from 'utils/useLanguageHook';
@@ -58,7 +59,7 @@ const RandomStoryList: React.FC<RandomStoryListProps> = ({ currentStorySlug }) =
               <Link href={`/kids/stories/${story.slug}`}>
                 <Image
                   className="rounded-t-[32px] w-full"
-                  src={`/kids/${story.slug}.jpg`}
+                  src={withBasePath(`/kids/${story.slug}.jpg`)}
                   alt={story.title[currentLanguage]}
                   width={354}
                   height={266}

@@ -1,0 +1,1 @@
+# Slovenská kořenová wiki stránka

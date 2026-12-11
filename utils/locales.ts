@@ -18,8 +18,7 @@ export type Language = CountryVariant | 'uk';
  * NEXT_PUBLIC_COUNTRY_VARIANT=sk
  * This file is not tracked by the git repository.
  *
- * For deployment, the environment variables are defined inside Vercel, we deploy one build
- * for each country variant on its own (sub)domain.
+ * The deployment workflow builds one static site for each country variant.
  *
  * *** Your code must work in all country variants ***
  *
