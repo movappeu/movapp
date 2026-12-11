@@ -54,24 +54,26 @@ const StoryPage = ({ story, storyData }: StoriesProps): JSX.Element => {
       <div className="max-w-4xl m-auto">
         <PdfHeader title={t(`seo.kids_page_storiesTitlePdf.${getCountryVariant()}`)} />
         <table className="mt-8 text-xl font-medium">
-          {story ? (
-            <tr className="break-inside-avoid">
-              <td className="align-top p-2 min-w-[100px]" />
-              <td className="align-top p-2 text-2xl font-bold">{story.title[currentLanguage]}</td>
-              <td className="align-top p-2 text-2xl font-bold">{story.title[otherLanguage]}</td>
-            </tr>
-          ) : null}
-          {story
-            ? storyData.map((phrase: StoryPhrase, index: number) => (
-                <tr key={phrase.start_cs} className="break-inside-avoid">
-                  <td className="align-top p-2 max-w-[100px] text-gray-300">{index}</td>
-                  <td className="align-top p-2"> {currentLanguage === 'uk' ? phrase.uk : phrase.main}</td>
-                  <td className="align-top p-2" key={index}>
-                    {currentLanguage === 'uk' ? phrase.main : phrase.uk}
-                  </td>
-                </tr>
-              ))
-            : null}
+          <tbody>
+            {story ? (
+              <tr className="break-inside-avoid">
+                <td className="align-top p-2 min-w-[100px]" />
+                <td className="align-top p-2 text-2xl font-bold">{story.title[currentLanguage]}</td>
+                <td className="align-top p-2 text-2xl font-bold">{story.title[otherLanguage]}</td>
+              </tr>
+            ) : null}
+            {story
+              ? storyData.map((phrase: StoryPhrase, index: number) => (
+                  <tr key={phrase.start_cs} className="break-inside-avoid">
+                    <td className="align-top p-2 max-w-[100px] text-gray-300">{index}</td>
+                    <td className="align-top p-2"> {currentLanguage === 'uk' ? phrase.uk : phrase.main}</td>
+                    <td className="align-top p-2" key={index}>
+                      {currentLanguage === 'uk' ? phrase.main : phrase.uk}
+                    </td>
+                  </tr>
+                ))
+              : null}
+          </tbody>
         </table>
         {story ? <StoryImage /> : null}
         <div

@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const { i18n } = require('./next-i18next.config');
+const path = require('path');
 
 const nextConfig = {
   reactStrictMode: true,
@@ -8,7 +9,15 @@ const nextConfig = {
   images: {
     domains: ['data.movapp.eu'],
   },
-  webpack(config) {
+  webpack(config, { dev, isServer }) {
+    if (dev && !isServer && process.env.MOVAPP_COVERAGE === '1') {
+      config.module.rules.push({
+        test: /\.tsx?$/,
+        include: ['components', 'data', 'pages', 'utils'].map((directory) => path.join(__dirname, directory)),
+        enforce: 'post',
+        use: path.join(__dirname, 'cypress', 'instrument.cjs'),
+      });
+    }
     config.module.rules.push({
       test: /\.svg$/,
       use: ['@svgr/webpack'],

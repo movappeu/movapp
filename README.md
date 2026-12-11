@@ -47,6 +47,32 @@ Run tests:
 npm test
 ```
 
+Run the browser tests with Node.js 18, the version used in CI. Start the app in one terminal and run Cypress in another.
+
+```bash
+npm run dev:app
+npm run test:e2e
+```
+
+To measure browser code coverage, set `MOVAPP_COVERAGE=1` on both commands. Cypress writes the HTML and JSON reports to `coverage/cypress`. The reports include browser code loaded during the run.
+
+Run the migration checks once per country variant. Set the same country variant in both terminals. The following commands test the Slovak variant.
+
+```bash
+NEXT_PUBLIC_COUNTRY_VARIANT=sk npm run dev:app
+NEXT_PUBLIC_COUNTRY_VARIANT=sk npm run test:e2e -- --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print}.cy.ts'
+```
+
+To check an exported site, set `baseUrl` to its preview URL. Include the repository path if the site uses one. Run `print.cy.ts` with `--env checkPdfDownloads=true` after PDF generation. This checks the response type and the PDF file signature. Set `signpostUrl` in Cypress to test a hosted signpost. The signpost test uses the local HTML file by default.
+
+Run the visual comparisons with the Czech app and Cypress's bundled Electron on Linux. The baselines cover page layouts, mobile navigation, print layouts, and learning activities.
+
+```bash
+npm run test:visual
+```
+
+If an intentional change affects a screenshot, run `npm run test:visual -- --env updateVisualBaselines=true` and review the PNG changes in `cypress/visual/baselines`. Pixel differences produce a diff image next to the current screenshot in `cypress/screenshots`.
+
 If you have questions, [write to us on Slack](https://cesko-digital.slack.com/archives/C036GLKL7ME) or create an issue
 
 ### Development Guidelines

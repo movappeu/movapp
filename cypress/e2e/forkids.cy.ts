@@ -1,43 +1,35 @@
 /// <reference types="Cypress" />
 
-import { checkHeaderLink } from "../support/cypressHelpers";
+const openKidsPage = (linkLabel: string) => {
+  cy.visit('/');
+  cy.contains('header nav button', 'Pro děti').click();
+  cy.contains('header nav a', linkLabel).should('be.visible').click();
+};
 
-describe('Test Movapp - For Kids page', () => {
-    beforeEach(() => {
-        cy.visit('/')
-        cy.contains('header nav li button', 'Pro děti').as('menu').click()
-        cy.get('@menu').find('~ div ul li a').contains('Slovíčka')
-            .should('be.visible')
-            .click()
+describe('For Kids', () => {
+  it('displays vocabulary from the menu and marks the section as active', () => {
+    openKidsPage('Slovíčka');
+    cy.location('pathname').should('match', /\/kids\/?$/);
+    cy.get('#panenka').should('be.visible');
+    cy.contains('header nav button', 'Pro děti').closest('li').should('have.class', 'border-b-2');
+  });
 
-    
-    it('Page with cards is visible', () => {
-        cy.get('#panenka').should('exist').and('be.visible')
-            })
+  it('opens the story catalogue from the menu', () => {
+    openKidsPage('Pohádky');
+    cy.location('pathname').should('match', /\/kids\/stories\/?$/);
+    cy.contains('main a', 'O červené Karkulce').should('be.visible');
+  });
 
-        cy.contains('header nav li button', 'Pro děti').as('menu').click()
-        cy.get('@menu').find('~ div ul li a').contains('Pohádky')
-        .should('be.visible')
-        .click()
+  it('starts a new memory game from the menu', () => {
+    openKidsPage('Pexeso');
+    cy.location('pathname').should('match', /\/kids\/memory-game\/?$/);
+    cy.contains('main button', 'Nová hra').click();
+    cy.get('main img[alt="card back"]').should('have.length', 19);
+  });
 
-        
-        cy.contains('header nav li button', 'Pro děti').as('menu').click()
-        cy.get('@menu').find('~ div ul li a').contains('Pexeso')
-            .should('be.visible')
-            .click()
-
-        cy.contains('header nav li button', 'Pro děti').as('menu').click()
-        cy.get('@menu').find('~ div ul li a').contains('Obrázkový kvíz')
-                .should('be.visible')
-                .click()
-    })
-
-    it('Link in menu is correctly bordered', () => {
-        cy.contains('header nav li button', 'Pro děti').parents('li')
-        .should('have.class', 'border-b-2')
-        
-           
-    })
-
-})
-    
+  it('displays three choices in the image quiz from the menu', () => {
+    openKidsPage('Obrázkový kvíz');
+    cy.location('pathname').should('match', /\/kids\/image-quiz\/?$/);
+    cy.get('main article img').should('have.length', 3);
+  });
+});

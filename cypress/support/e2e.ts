@@ -1,20 +1,20 @@
-// ***********************************************************
-// This example support/e2e.ts is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/configuration
-// ***********************************************************
+import './commands';
 
-// Import commands.js using ES2015 syntax:
-import './commands'
+if (Cypress.env('coverage')) {
+  let pages: Set<object>;
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+  beforeEach(() => {
+    pages = new Set();
+    cy.on('window:load', (window: Cypress.AUTWindow & { __coverage__?: object }) => {
+      try {
+        if (window.__coverage__) pages.add(window.__coverage__);
+      } catch {
+        // The browser blocks access to windows on external origins.
+      }
+    });
+  });
+
+  afterEach(() => {
+    if (pages.size > 0) cy.task('collectCoverage', Array.from(pages), { log: false });
+  });
+}
