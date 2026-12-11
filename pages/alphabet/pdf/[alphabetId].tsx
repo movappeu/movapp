@@ -21,22 +21,24 @@ const AlphabetPage = ({ alphabet }: InferGetStaticPropsType<typeof getStaticProp
         <PdfHeader title={t(`alphabet_page.${alphabetCode}.name`)} />
         <p className="text-xl font-light">{t(`alphabet_page.${alphabetCode}.description`)}</p>
         <table className="mt-8 text-xl font-medium">
-          {alphabet.data.map(({ examples, transcription, letters }, index) => (
-            <tr key={index} className="break-inside-avoid">
-              <td className="align-top p-2">{letters.join(', ')}</td>
-              <td className="align-top p-2 text-gray-600  max-w-[200px]" key={index}>
-                {transcription}
-              </td>
-              <td className="align-top p-2">
-                {examples.map((example, index) => (
-                  <span key={index}>
-                    {example.translation} <span className="font-light text-gray-600">[{example.transcription}]</span>
-                    {index !== examples.length - 1 ? ', ' : null}
-                  </span>
-                ))}
-              </td>
-            </tr>
-          ))}
+          <tbody>
+            {alphabet.data.map(({ examples, transcription, letters }, index) => (
+              <tr key={index} className="break-inside-avoid">
+                <td className="align-top p-2">{letters.join(', ')}</td>
+                <td className="align-top p-2 text-gray-600  max-w-[200px]" key={index}>
+                  {transcription}
+                </td>
+                <td className="align-top p-2">
+                  {examples.map((example, index) => (
+                    <span key={index}>
+                      {example.translation} <span className="font-light text-gray-600">[{example.transcription}]</span>
+                      {index !== examples.length - 1 ? ', ' : null}
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
     </div>
