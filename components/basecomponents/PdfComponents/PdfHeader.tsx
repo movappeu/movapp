@@ -1,9 +1,10 @@
 import { FunctionComponent } from 'react';
+import { withBasePath } from 'utils/sitePaths';
 
 export const PdfMovappLogo: FunctionComponent = () => {
   // NextImage does not work properly in PDFs, we use a regular <img> element instead
   /* eslint-disable-next-line @next/next/no-img-element */
-  return <img src={'https://www.movapp.cz/icons/movapp-logo.png'} width="120px" alt="Movapp logo" />;
+  return <img src={withBasePath('/icons/movapp-logo.png')} width="120px" alt="Movapp logo" />;
 };
 
 type PdfHeaderProps = {

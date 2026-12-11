@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import React from 'react';
 import PlayIcon from '../../public/icons/stories-play.svg';
 import PauseIcon from '../../public/icons/stories-pause.svg';
@@ -58,7 +59,7 @@ const StoryReader = ({ titleCurrent, titleOther, id, phrases }: StoryReaderProps
     setLanguagePlay(language);
   };
   const plausible = usePlausible();
-  const filePathStory = `/pdf/${id}-${currentLanguage}.pdf`;
+  const filePathStory = withBasePath(`/pdf/${id}-${currentLanguage}.pdf`);
 
   const locales = ['uk' as Language, getCountryVariant()];
 

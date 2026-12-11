@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import defaultThemeStyles from 'components/basecomponents/MemoryGame/Themes/MemoryGameDefaultTheme.module.css';
 import taleThemeStyles from 'components/basecomponents/MemoryGame/Themes/MemoryGameTaleTheme.module.css';
 import xmasThemeStyles from 'components/basecomponents/MemoryGame/Themes/MemoryGameXmasTheme.module.css';
@@ -23,33 +24,33 @@ const getThemes = (dictionary: DictionaryDataObject) => {
   return [
     {
       id: 'default',
-      image: '/kids/memory-game/card_back_movapp.png',
+      image: withBasePath('/kids/memory-game/card_back_movapp.png'),
       audio: {
-        cardFlipSound: '/kids/memory-game/card_flip.mp3',
-        cardsMatchSound: '/kids/memory-game/reward_sfx.mp3',
-        winMusic: '/kids/memory-game/win_music_sh.mp3',
+        cardFlipSound: withBasePath('/kids/memory-game/card_flip.mp3'),
+        cardsMatchSound: withBasePath('/kids/memory-game/reward_sfx.mp3'),
+        winMusic: withBasePath('/kids/memory-game/win_music_sh.mp3'),
       },
       styles: defaultThemeStyles,
       phrases: filterNoImagePhrases(kidsCategoryPhrases),
     },
     {
       id: 'tale',
-      image: '/kids/memory-game/talecard.png',
+      image: withBasePath('/kids/memory-game/talecard.png'),
       audio: {
-        cardFlipSound: '/kids/memory-game/card_flip.mp3',
-        cardsMatchSound: '/kids/memory-game/spell.mp3',
-        winMusic: '/kids/memory-game/win_music_sh.mp3',
+        cardFlipSound: withBasePath('/kids/memory-game/card_flip.mp3'),
+        cardsMatchSound: withBasePath('/kids/memory-game/spell.mp3'),
+        winMusic: withBasePath('/kids/memory-game/win_music_sh.mp3'),
       },
       styles: taleThemeStyles,
       phrases: filterNoImagePhrases(talePhrases),
     },
     {
       id: 'xmas',
-      image: '/kids/memory-game/xmascard.png',
+      image: withBasePath('/kids/memory-game/xmascard.png'),
       audio: {
-        cardFlipSound: '/kids/memory-game/card_flip.mp3',
-        cardsMatchSound: '/kids/memory-game/xmasbell.mp3',
-        winMusic: '/kids/memory-game/jingle_bells.mp3',
+        cardFlipSound: withBasePath('/kids/memory-game/card_flip.mp3'),
+        cardsMatchSound: withBasePath('/kids/memory-game/xmasbell.mp3'),
+        winMusic: withBasePath('/kids/memory-game/jingle_bells.mp3'),
       },
       styles: xmasThemeStyles,
       phrases: filterNoImagePhrases(xmasPhrases),

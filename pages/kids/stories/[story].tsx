@@ -1,15 +1,15 @@
+import { getServerSideTranslations } from 'utils/localization';
 import React, { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from 'components/basecomponents/SiteLink';
 import { useTranslation } from 'next-i18next';
 import { useLanguage } from 'utils/useLanguageHook';
 import SEO from 'components/basecomponents/SEO';
 import StoryReader from '../../../components/basecomponents/StoryReader';
 import stories from '../../../data/stories';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 import { Story } from '@types';
-import { getCountryVariant, Language } from '../../../utils/locales';
+import { getCountryVariant } from '../../../utils/locales';
 import Custom404 from '../../404';
 import { StoryPhrase, getStoryData } from '../../../components/basecomponents/Story/storyStore';
 import { H2 } from 'components/Typography';
@@ -97,22 +97,8 @@ const StoriesContainer = ({ story, phrases }: StoriesProps): ReactNode => {
   );
 };
 export const getStaticPaths: GetStaticPaths<UrlParams> = async () => {
-  const paths: { params: { story: string }; locale: Language }[] = [];
-  stories.forEach((story) => {
-    paths.push({
-      params: { story: story.slug },
-      locale: 'uk',
-    });
-    paths.push({
-      params: { story: story.slug },
-      locale: getCountryVariant(),
-    });
-  });
-
-  return {
-    paths,
-    fallback: false,
-  };
+  const paths = stories.map(({ slug }) => ({ params: { story: slug } }));
+  return { paths, fallback: false };
 };
 
 export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
@@ -123,7 +109,7 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
   const phrases = await getStoryData(storyLocale ?? 'cs', String(story?.slug));
 
   return {
-    props: { story, phrases, ...(await serverSideTranslations(locale ?? 'cs', ['common'])) },
+    props: { story, phrases, ...(await getServerSideTranslations(locale)) },
   };
 };
 

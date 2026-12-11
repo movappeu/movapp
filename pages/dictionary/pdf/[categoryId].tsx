@@ -3,7 +3,6 @@ import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
 import { getServerSideTranslations } from '../../../utils/localization';
 import { DictionaryDataObject, fetchDictionary, parseCategory } from '../../../utils/getDataUtils';
 import { ParsedUrlQuery } from 'querystring';
-import { getCountryVariant, Language } from '../../../utils/locales';
 import { useLanguage } from '../../../utils/useLanguageHook';
 import { getCategoryName } from '../../../components/sections/Dictionary/dictionaryUtils';
 import PdfHeader from '../../../components/basecomponents/PdfComponents/PdfHeader';
@@ -66,24 +65,8 @@ export const getStaticProps: GetStaticProps<
 
 export const getStaticPaths: GetStaticPaths<UrlParams> = async () => {
   const dictionary = await fetchDictionary();
-
-  const paths: { params: { categoryId: string }; locale: Language }[] = [];
-  dictionary.categories.forEach((category) => {
-    paths.push({
-      params: { categoryId: category.id },
-      locale: 'uk',
-    });
-    paths.push({
-      params: { categoryId: category.id },
-      locale: getCountryVariant(),
-    });
-  });
-
-  // example category id: 'recdabyHkJhGf7U5D'
-  return {
-    paths,
-    fallback: false,
-  };
+  const paths = dictionary.categories.map(({ id }) => ({ params: { categoryId: id } }));
+  return { paths, fallback: false };
 };
 
 export default DictionaryCategoryPDF;

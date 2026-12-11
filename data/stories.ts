@@ -1,4 +1,4 @@
-// If you add new story here, do not forget to add slug also to storyStore.ts and to exportPdfs.ts
+// Add each new story slug to storyStore.ts.
 const stories = [
   {
     title: { cs: 'O kůzlátkách', uk: 'Казка про козенят', sk: 'O kozliatkach' },

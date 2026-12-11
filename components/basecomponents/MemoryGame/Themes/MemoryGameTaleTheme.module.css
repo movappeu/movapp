@@ -1,6 +1,6 @@
 .newGameButton {
   background-color: transparent;
-  background-image: url(/kids/memory-game/talebutton.png);
+  background-image: url(../../../../public/kids/memory-game/talebutton.png);
   background-size: 100% 100%;
   color: black;
   font-size: 1.15rem;

@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import StaticThumbnail from 'components/basecomponents/StaticThumbnail';
+import Link from 'components/basecomponents/SiteLink';
 import { useTranslation } from 'next-i18next';
 import { CountryVariant, getCountryVariant } from 'utils/locales';
 
@@ -28,7 +28,7 @@ const StoriesList = ({ stories }: StoriesListProps) => {
       <div className="max-w-[342px] sm:max-w-none h-[376px] mb-[32px] sm:w-[400px] sm:h-[400px] sm:mb-[48px] group">
         <Link href={`/kids/stories/${story.slug}`}>
           <div className="rounded-t-2xl relative h-[300px] overflow-hidden">
-            <Image
+            <StaticThumbnail
               src={`/kids/${story.slug}.jpg`}
               width={400}
               height={300}

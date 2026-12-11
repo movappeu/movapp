@@ -19,7 +19,7 @@ const ExerciseSection = () => {
       <SEO
         title={t(`seo.exercise_page_title.${getCountryVariant()}`)}
         description={t(`seo.exercise_page_description.${getCountryVariant()}`)}
-        image="https://www.movapp.cz/icons/movapp-cover-kids.jpg"
+        image="/icons/movapp-cover-kids.jpg"
       />
       <div className="flex flex-wrap justify-center min-h-screen m-auto">
         <ExerciseOrchestrator />

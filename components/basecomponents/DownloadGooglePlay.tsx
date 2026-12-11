@@ -1,5 +1,5 @@
 import { useLanguage } from '../../utils/useLanguageHook';
-import Image from 'next/image';
+import StaticThumbnail from 'components/basecomponents/StaticThumbnail';
 
 export const DOWNLOAD_ANDROID_URL = 'https://play.google.com/store/apps/details?id=cz.movapp.app';
 
@@ -9,7 +9,12 @@ export const DownloadGooglePlay = () => {
   const badgeLanguage = currentLanguage === 'uk' ? 'ua' : currentLanguage;
   return (
     <a href={DOWNLOAD_ANDROID_URL} target="_blank" rel="noreferrer">
-      <Image src={`/images/google-play-badge/google-play-badge_${badgeLanguage}.png`} alt="Get it on Google Play" width={248} height={96} />
+      <StaticThumbnail
+        src={`/images/google-play-badge/google-play-badge_${badgeLanguage}.png`}
+        alt="Get it on Google Play"
+        width={248}
+        height={96}
+      />
     </a>
   );
 };

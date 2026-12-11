@@ -2,110 +2,66 @@ name: Movapp run all tests
 
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
-  install_dependencies:
-    name: Install Dependencies
-    runs-on: ubuntu-latest
-    outputs:
-      cache-hit: ${{ steps.cache.outputs.cache-hit }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-
-      - name: Cache node modules
-        id: cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-
-      - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: npm ci
-
-  lint:
-    name: Run Lint
-    needs: install_dependencies
+  checks:
+    name: Lint and unit tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 18
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --runInBand
 
-      - name: Use cached node modules
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-
-      - name: Run Lint
-        run: npm run lint
-
-  unit_test:
-    name: Run Unit Tests
-    needs: install_dependencies
+  cypress:
+    name: Static site tests (${{ matrix.country }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - country: cs
+            base-path: ''
+          - country: sk
+            base-path: /movapp
+          - country: pl
+            base-path: /movapp
+    env:
+      NEXT_PUBLIC_COUNTRY_VARIANT: ${{ matrix.country }}
+      NEXT_PUBLIC_BASE_PATH: ${{ matrix.base-path }}
+      CYPRESS_BASE_URL: http://127.0.0.1:3000${{ matrix.base-path }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 18
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Run Cypress against the export
+        run: |
+          node scripts/serve-static.cjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --output /dev/null --retry 5 --retry-connrefused --retry-delay 1 "$CYPRESS_BASE_URL/"
+          cypress_env="checkPdfDownloads=true,signpostUrl=$CYPRESS_BASE_URL/singpost/"
 
-      - name: Use cached node modules
-        uses: actions/cache@v3
+          if [[ "$NEXT_PUBLIC_COUNTRY_VARIANT" == cs ]]; then
+            npm run test:e2e -- --env "$cypress_env"
+            npm run test:visual
+          else
+            npm run test:e2e -- --env "$cypress_env" --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
+          fi
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-
-      - name: Run unit tests
-        run: npm run test
-
-  # cypress:
-  #   name: Run Cypress Tests
-  #   needs: unit_test
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout
-  #       uses: actions/checkout@v3
-
-  #     - name: Set up Node.js
-  #       uses: actions/setup-node@v3
-  #       with:
-  #         node-version: 18
-
-  #     - name: Use cached node modules
-  #       uses: actions/cache@v3
-  #       with:
-  #         path: node_modules
-  #         key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-
-  #     - name: Build
-  #       run: npm run ci:build
-
-  #     - name: Start
-  #       run: npm run start & npx wait-on --timeout 30000 http://localhost:3000
-
-  #     - name: Cypress run
-  #       uses: cypress-io/github-action@v5
-  #       with:
-  #         browser: chrome
-  #         record: true
-  #         parallel: true
-  #         wait-on: 'http://localhost:3000'
-  #       env:
-  #         # pass the Cypress Cloud record key as an environment variable
-  #         CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
-  #         # pass GitHub token to allow accurately detecting a build vs a re-run build
-  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: cypress-screenshots-${{ matrix.country }}
+          path: cypress/screenshots
+          if-no-files-found: ignore

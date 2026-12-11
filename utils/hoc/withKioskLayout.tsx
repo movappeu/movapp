@@ -1,3 +1,5 @@
+import { localizePath, withBasePath } from 'utils/sitePaths';
+import { useLanguage } from 'utils/useLanguageHook';
 import { FC } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -11,7 +13,8 @@ const withKioskLayout = (Component: any) => {
 
   const WrappedComponent: FC<JSX.Element> = (props) => {
     const router = useRouter();
-    const { showModal, stayOnPage } = useInactivityTimeout(INACTIVITY_TIME, COUNTDOWN_TIME, '/kiosk');
+    const { currentLanguage } = useLanguage();
+    const { showModal, stayOnPage } = useInactivityTimeout(INACTIVITY_TIME, COUNTDOWN_TIME, localizePath('/kiosk', currentLanguage));
 
     return (
       <div className="flex flex-row content-start items-start px-[64px]">
@@ -20,7 +23,7 @@ const withKioskLayout = (Component: any) => {
           type="button"
           onClick={() => router.back()}
         >
-          <Image src="/images/kiosk/arrow-back.svg" width={60} height={120} alt="Back" />
+          <Image src={withBasePath('/images/kiosk/arrow-back.svg')} width={60} height={120} alt="Back" />
         </button>
         <div className="movapp-kiosk-scrollbar grow h-screen overflow-x-scroll">
           <div className="flex justify-center mb-10">
@@ -28,7 +31,7 @@ const withKioskLayout = (Component: any) => {
           </div>
         </div>
         <InactivityModal show={showModal} stayOnPage={stayOnPage} countdownTime={COUNTDOWN_TIME} />
-        <Image src="/images/movapp-logo-kiosk.svg" width={187} height={55} alt="Movapp logo" className="ml-6" />
+        <Image src={withBasePath('/images/movapp-logo-kiosk.svg')} width={187} height={55} alt="Movapp logo" className="ml-6" />
       </div>
     );
   };

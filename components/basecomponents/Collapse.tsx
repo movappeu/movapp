@@ -5,6 +5,7 @@ import LinkIcon from 'public/icons/link.svg';
 import { useRouter } from 'next/router';
 import { Category } from 'utils/getDataUtils';
 import { normalizeForId } from 'utils/textNormalizationUtils';
+import { withBasePath } from 'utils/sitePaths';
 
 interface CollapseProps {
   title: string | ReactElement;
@@ -23,34 +24,14 @@ export const Collapse = ({ title, children, ariaId, id, category }: CollapseProp
   const [expanded, setExpanded] = useState(false);
   const router = useRouter();
 
-  const getSectionHyperlink = (): string | undefined => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    const hyperlinkBits = [window.location.origin];
-
-    if (router.locale && router.locale !== router.defaultLocale) {
-      hyperlinkBits.push(`/${router.locale}`);
-    }
-
-    hyperlinkBits.push(`${router.pathname}#${id}`);
-
-    return hyperlinkBits.join('');
-  };
-
   const handleLinkClick = async () => {
-    const hyperLink = getSectionHyperlink();
-
-    if (hyperLink) {
-      await router.push(hyperLink);
-      copyToClipboard(hyperLink);
-    }
+    const path = `${router.asPath.split('#')[0]}#${id}`;
+    await router.push(path);
+    copyToClipboard(`${window.location.origin}${withBasePath(path)}`);
   };
 
   useEffect(() => {
-    const path = router.asPath;
-    const bookmark = path.substring(path.indexOf('#') + 1);
+    const bookmark = router.asPath.split('#')[1];
 
     if (id === bookmark) {
       setExpanded(true);

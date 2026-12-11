@@ -1,13 +1,20 @@
 /** @type {import('next').NextConfig} */
 
-const { i18n } = require('./next-i18next.config');
+const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
 const path = require('path');
+const { basePath, redirects } = require('./utils/static-config.cjs');
 
 const nextConfig = {
   reactStrictMode: true,
-  i18n,
+  output: 'export',
+  basePath,
+  trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   images: {
-    domains: ['data.movapp.eu'],
+    unoptimized: true,
+  },
+  experimental: {
+    cpus: 2,
   },
   webpack(config, { dev, isServer }) {
     if (dev && !isServer && process.env.MOVAPP_COVERAGE === '1') {
@@ -27,7 +34,7 @@ const nextConfig = {
       use: {
         loader: 'file-loader',
         options: {
-          publicPath: '/_next/static/sounds/',
+          publicPath: `${basePath}/_next/static/sounds/`,
           outputPath: 'static/sounds/',
           name: '[hash].[ext]',
           esModule: false,
@@ -36,42 +43,27 @@ const nextConfig = {
     });
     return config;
   },
-  async redirects() {
-    return [
-      {
-        source: '/cz',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/ua/:path*',
-        destination: '/uk/:path*',
-        permanent: true,
-      },
-      {
-        source: '/movapp-cover.jpg',
-        destination: '/icons/movapp-cover.jpg',
-        permanent: true,
-      },
-      {
-        source: '/omalovanky.pdf',
-        destination: '/kids/omalovanky.pdf',
-        permanent: true,
-      },
-      {
-        source: '/raketa', // Short link printed into magazine Raketa to Raketa dictionary category
-        destination: '/dictionary#casopis_raketa_detem',
-        permanent: true,
-      },
-      {
-        source: '/cs/newsletter',
-        destination: 'https://airtable.com/appLciQqZNGDR3J6W/shrImIIFcXtg4JYLE',
-        locale: false,
-        basePath: false,
-        permanent: false,
-      }
-    ];
-  },
 };
 
-module.exports = nextConfig;
+module.exports = (phase) => {
+  if (phase === PHASE_DEVELOPMENT_SERVER) {
+    return {
+      ...nextConfig,
+      output: undefined,
+      images: { domains: ['data.movapp.eu'] },
+      async redirects() {
+        return [
+          ...Object.entries(redirects).map(([source, destination]) => ({
+            source,
+            destination,
+            permanent: source !== '/cs/newsletter',
+          })),
+          { source: '/ua/:path*', destination: '/uk/:path*', permanent: true },
+          { source: '/movapp-cover.jpg', destination: '/icons/movapp-cover.jpg', permanent: true },
+          { source: '/omalovanky.pdf', destination: '/kids/omalovanky.pdf', permanent: true },
+        ];
+      },
+    };
+  }
+  return nextConfig;
+};

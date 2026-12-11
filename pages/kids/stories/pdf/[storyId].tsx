@@ -1,8 +1,9 @@
+import { absoluteSiteUrl, localizePath, withBasePath } from 'utils/sitePaths';
+import { getServerSideTranslations } from 'utils/localization';
 import { useTranslation } from 'next-i18next';
 import React from 'react';
 import { FunctionComponent } from 'react';
-import { getCountryVariant, Language } from 'utils/locales';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { getCountryVariant } from 'utils/locales';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import stories from '../../../../data/stories';
 import { ParsedUrlQuery } from 'querystring';
@@ -21,26 +22,24 @@ interface UrlParams extends ParsedUrlQuery {
 }
 
 // Constants
-const WEB_LINK: Record<string, string> = {
-  cs: '<a style="color: blue;margin-left: 4px;" href="https://movapp.cz/kids/stories">www.movapp.cz</a>',
-  uk: '<a style="color: blue;margin-left: 4px;" href="https://movapp.cz/uk/kids/stories">www.movapp.cz</a>',
-};
-
 const MOVAPP_TAGLINE: Record<string, string> = {
-  cs: `Nahrávku k téhle pohádce a mnohé další pohádky najdete na ${WEB_LINK['cs']}.`,
-  uk: `Озвучення цієї та багатьох інших казок ви можете знайти на ${WEB_LINK['uk']}.`,
+  cs: 'Nahrávku k téhle pohádce a mnohé další pohádky najdete na',
+  sk: 'Nahrávku tejto rozprávky a ďalšie rozprávky nájdete na',
+  uk: 'Озвучення цієї та багатьох інших казок ви можете знайти на',
 };
 
 const StoryPage = ({ story, storyData }: StoriesProps): JSX.Element => {
   const { t } = useTranslation();
   const { currentLanguage, otherLanguage } = useLanguage();
+  const storiesUrl = absoluteSiteUrl(localizePath('/kids/stories', currentLanguage));
+  const tagline = MOVAPP_TAGLINE[currentLanguage];
 
   const StoryImage: FunctionComponent = () => {
     // NextImage does not work properly in PDFs, we use a regular <img> element instead
     return story ? (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
-        src={`https://www.movapp.cz/_next/image?url=%2Fkids%2F${story.slug}.jpg&w=640&q=75`}
+        src={withBasePath(`/kids/${story.slug}.jpg`)}
         width="500"
         className="my-10 mx-auto"
         height="500"
@@ -76,33 +75,23 @@ const StoryPage = ({ story, storyData }: StoriesProps): JSX.Element => {
           </tbody>
         </table>
         {story ? <StoryImage /> : null}
-        <div
-          className="text-sm font-light mt-4 flex justify-center"
-          dangerouslySetInnerHTML={{ __html: MOVAPP_TAGLINE[currentLanguage] }}
-        />
+        {tagline && (
+          <div className="text-sm font-light mt-4 flex justify-center">
+            {tagline}{' '}
+            <a style={{ color: 'blue', marginLeft: 4 }} href={storiesUrl}>
+              {new URL(storiesUrl).hostname}
+            </a>
+            .
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
 export const getStaticPaths: GetStaticPaths<UrlParams> = async () => {
-  const paths: { params: { storyId: string }; locale: Language }[] = [];
-
-  stories.forEach((story) => {
-    paths.push({
-      params: { storyId: story.slug },
-      locale: 'uk',
-    });
-    paths.push({
-      params: { storyId: story.slug },
-      locale: getCountryVariant(),
-    });
-  });
-
-  return {
-    paths,
-    fallback: false,
-  };
+  const paths = stories.map(({ slug }) => ({ params: { storyId: slug } }));
+  return { paths, fallback: false };
 };
 
 export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
@@ -124,7 +113,7 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
   }
 
   return {
-    props: { story, storyData, ...(await serverSideTranslations(locale ?? 'cs', ['common'])) },
+    props: { story, storyData, ...(await getServerSideTranslations(locale)) },
   };
 };
 

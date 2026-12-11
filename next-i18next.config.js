@@ -7,8 +7,6 @@ module.exports = {
     locales: ['uk', mainLanguage],
     // eslint-disable-next-line no-process-env
     defaultLocale: mainLanguage,
-    localeDetection: true,
   },
   localePath: path.resolve('./public/locales'),
-  trailingSlash: true,
 };

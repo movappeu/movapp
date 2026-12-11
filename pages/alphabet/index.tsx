@@ -1,3 +1,4 @@
+import { withBasePath } from 'utils/sitePaths';
 import { useLanguage } from 'utils/useLanguageHook';
 import { Trans, useTranslation } from 'next-i18next';
 import React, { useState } from 'react';
@@ -23,7 +24,7 @@ const AlphabetPage = ({ alphabetMain, alphabetUk }: InferGetStaticPropsType<type
   const { currentLanguage } = useLanguage();
 
   const plausible = usePlausible();
-  const filePathAlfabet = `/pdf/${selectedAlphabet}Alphabet.pdf`;
+  const filePathAlfabet = withBasePath(`/pdf/${selectedAlphabet}Alphabet.pdf`);
 
   return (
     <>

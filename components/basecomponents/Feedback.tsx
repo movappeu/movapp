@@ -8,20 +8,25 @@ const Feedback = () => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
   const [modalOpen, setModalOpen] = useState(false);
+  const [pageUrl, setPageUrl] = useState('');
 
   if (currentLanguage === 'pl') {
     return null;
   }
 
-  const url = encodeURIComponent(document.location.href);
-  const iframeSrc = `https://airtable.com/embed/${t(
-    'footer.feedback_form_id'
-  )}?prefill_url=${url}&hide_url=true&prefill_language=${currentLanguage}&hide_language=true`;
+  const iframeSrc = `https://airtable.com/embed/${t('footer.feedback_form_id')}?prefill_url=${encodeURIComponent(
+    pageUrl
+  )}&hide_url=true&prefill_language=${currentLanguage}&hide_language=true`;
+
+  const openFeedback = () => {
+    setPageUrl(window.location.href);
+    setModalOpen(true);
+  };
 
   return (
     <>
       <div className="text-center">
-        <button onClick={() => setModalOpen(true)} className="border-2 border-black p-1 hover:border-primary-red mt-6">
+        <button onClick={openFeedback} className="border-2 border-black p-1 hover:border-primary-red mt-6">
           {t('footer.feedback')}
         </button>
       </div>

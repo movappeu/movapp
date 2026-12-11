@@ -1,7 +1,7 @@
+import { getServerSideTranslations } from 'utils/localization';
 import React from 'react';
 import { GetStaticProps } from 'next';
 import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 import StoriesList from 'components/basecomponents/Story/StoriesList';
 import SEO from 'components/basecomponents/SEO';
@@ -30,7 +30,7 @@ const StoriesSection = ({ stories }: StoriesSectionProps) => {
       <SEO
         title={t(`seo.kids_page_storiesTitle.${getCountryVariant()}`)}
         description={t(`seo.kids_page_storiesDescription.${getCountryVariant()}`)}
-        image="https://www.movapp.cz/icons/movapp-cover-kids.jpg"
+        image="/icons/movapp-cover-kids.jpg"
       />
       {countryVariant === 'cs' || countryVariant === 'sk' ? (
         <div className="min-h-screen m-auto py-10 px-2 sm:px-4">
@@ -45,7 +45,7 @@ const StoriesSection = ({ stories }: StoriesSectionProps) => {
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
-    props: { stories, ...(await serverSideTranslations(locale ?? 'cs', ['common'])) },
+    props: { stories, ...(await getServerSideTranslations(locale)) },
   };
 };
 
