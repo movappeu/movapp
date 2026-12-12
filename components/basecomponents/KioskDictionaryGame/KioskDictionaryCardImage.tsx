@@ -14,7 +14,7 @@ import { dictionaryAudioPlayAtom, dictionaryActivePhraseAtom } from 'components/
 import { usePlatform } from 'utils/usePlatform';
 
 const PLAY_ACTION_TRANSLATION_ID = 'utils.play';
-const IMAGE_SIZE = '20vw';
+const KIOSK_IMAGE_SIZES = '(max-width: 639px) 100vw, (max-width: 959px) 50vw, (max-width: 1399px) 33vw, 400px';
 
 type KioskDictionaryCardImageProps = {
   phrase: Phrase;
@@ -45,13 +45,14 @@ const KioskDictionaryCardImage = ({ phrase, imageUrl, id, isActive }: KioskDicti
 
   const className =
     platform === Platform.KIOSK
-      ? `w-[400px] h-[280px] relative ${isActive ? 'bg-transparent' : 'bg-white'}`
-      : 'w-72 h-72 relative bg-white';
+      ? `block w-full aspect-[10/7] relative ${isActive ? 'bg-transparent' : 'bg-white'}`
+      : 'block w-72 h-72 relative bg-white';
   const onClick = platform === Platform.KIOSK ? onClickKioskImage : onClickDefaultImage;
+  const sizes = platform === Platform.KIOSK ? KIOSK_IMAGE_SIZES : '288px';
 
   return (
     <button className={className} onClick={onClick} aria-label={`${t(PLAY_ACTION_TRANSLATION_ID)} ${otherLanguage}`}>
-      <Image id={id} src={imageUrl ?? ''} layout="fill" sizes={IMAGE_SIZE} alt={phrase.getTranslation(otherLanguage)} />
+      <Image id={id} src={imageUrl ?? ''} fill sizes={sizes} alt={phrase.getTranslation(otherLanguage)} />
     </button>
   );
 };
