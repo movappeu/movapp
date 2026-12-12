@@ -13,6 +13,21 @@
     "esbuild@0.28.2": true,
     "puppeteer@26.1.0": true
   },
+  "overrides": {
+    "@svgr/plugin-svgo": {
+      "svgo": {
+        "css-select": "7.0.0",
+        "css-what": "8.1.0"
+      }
+    },
+    "jest": {
+      "glob": "14.0.7",
+      "test-exclude": {
+        ".": "8.0.0",
+        "minimatch": "11.0.12"
+      }
+    }
+  },
   "scripts": {
     "dev": "run-p dev:*",
     "dev:app": "next dev --webpack",
