@@ -1,7 +1,8 @@
 /// <reference types="cypress" />
+import { stubAudio } from '../support/audio';
 
 const openKidsPage = (linkLabel: string) => {
-  cy.visit('/');
+  cy.visit('/', { onBeforeLoad: stubAudio });
   cy.contains('header nav button', 'Pro děti').click();
   cy.contains('header nav a', linkLabel).should('be.visible').click();
 };
@@ -10,7 +11,15 @@ describe('For Kids', () => {
   it('displays vocabulary from the menu and marks the section as active', () => {
     openKidsPage('Slovíčka');
     cy.location('pathname').should('match', /\/kids\/?$/);
-    cy.get('#panenka').should('be.visible');
+    cy.get('#panenka')
+      .should('be.visible')
+      .parent('button')
+      .should(($button) => {
+        const button = $button[0];
+        const translations = button.nextElementSibling!;
+        expect(translations.getBoundingClientRect().top).to.equal(button.getBoundingClientRect().bottom);
+        expect(Cypress.$(translations)).to.have.css('padding', '16px 24px');
+      });
     cy.contains('header nav button', 'Pro děti').closest('li').should('have.class', 'border-b-2');
   });
 

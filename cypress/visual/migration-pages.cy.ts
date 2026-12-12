@@ -37,6 +37,16 @@ describe('Additional page and interaction baselines', () => {
     cy.contains('main button', 'Základní fráze').click();
     cy.contains('[role="region"] button', cs.export_translations.export_phrases).click();
     cy.contains('[role="dialog"] h2', 'Exportovat Základní fráze').parent().should('have.css', 'opacity', '1');
+    cy.get('[role="dialog"]').find('[data-transition]').should('not.exist');
+    cy.get('[role="dialog"] code')
+      .then(($preview) => {
+        const preview = $preview[0];
+        const { fonts } = preview.ownerDocument;
+
+        expect(preview).to.have.css('font-family', '"Roboto Mono", monospace');
+        return fonts.load('16px "Roboto Mono"', preview.textContent ?? '');
+      })
+      .should('not.be.empty');
     screenshot('dictionary-export-dialog');
   });
 
@@ -86,6 +96,9 @@ describe('Signpost baseline', { baseUrl: null }, () => {
     cy.intercept('https://plausible.io/**', { body: '' });
     cy.visit('singpost/index.html');
     cy.contains('h1', 'We are Movapp.').should('be.visible');
+    cy.document()
+      .then(({ fonts }) => fonts.load('16px Roboto', 'We are Movapp. Nauč se ukrajinsky! Вивчай чеську!'))
+      .should('not.be.empty');
     screenshot('country-signpost');
   });
 });
