@@ -94,17 +94,20 @@ If an intentional change affects a screenshot, run `npm run test:visual -- --exp
 
 ### GitHub Pages
 
-**Build and deploy Movapp to GitHub Pages** runs automatically when a merge or other push updates `main`. You can also run it manually from `main`. Each run builds all three country variants at their domain roots and uploads the `movapp-cs`, `movapp-sk`, and `movapp-pl` artifacts.
+Select **GitHub Actions** as the Pages source in each repository. Set the [custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) in **Settings → Pages**.
 
-Use a separate Pages repository for each country domain. Use the same source and workflow in each repository. Set the Pages source to **GitHub Actions**, configure the custom domain, and set the Actions repository variable `MOVAPP_PAGES_COUNTRY` to the corresponding value. [Set a GitHub Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+| Repository | Custom domain | Content |
+|---|---|---|
+| `movapp` | `movapp.eu` | Country selector from `singpost/` |
+| `movapp-cz` | `www.movapp.cz` | Czech (`cs`) |
+| `movapp-sk` | `sk.movapp.eu` | Slovak (`sk`) |
+| `movapp-pl` | `pl.movapp.eu` | Polish (`pl`) |
 
-| `MOVAPP_PAGES_COUNTRY` | Custom domain |
-| --- | --- |
-| `cs` | `movapp.cz` or `www.movapp.cz` |
-| `sk` | `sk.movapp.eu` |
-| `pl` | `pl.movapp.eu` |
+A push to `main` in `movapp` deploys the selector and builds the three country sites. Each build saves its export as a workflow artifact. You can also run **Build and deploy Movapp to GitHub Pages** manually from `main`.
 
-The workflow checks the Pages domain and publishes the assigned country variant. Leave `MOVAPP_PAGES_COUNTRY` unset to build the artifacts without publishing.
+To enable automatic country updates, set the Actions secret `MOVAPP_PUBLISH_TOKEN` in `movapp`. Use a fine-grained GitHub token with **Contents** read and write access to the three country repositories. Without the secret, the workflow reports a warning and leaves the country branches unchanged.
+
+Each country repository must have a `main` branch with `.github/workflows/pages.yml` that calls `movappeu/movapp/.github/workflows/deploy-static.yml@main`. The publisher replaces the site files at the branch root and preserves `.github/`. Make content changes in `movapp`. A country push deploys the committed export without a build. To deploy it again, run **Deploy country site** from `main` in that repository.
 
 `vercel.json` disables automatic Vercel deployments from Git. GitHub Actions publishes the static site to GitHub Pages.
 

@@ -1,0 +1,41 @@
+name: Deploy static site
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        type: string
+        default: .
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: static-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Stage public files
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+        run: |
+          test -s "$DIRECTORY/index.html"
+          rsync -a --exclude='/.git' --exclude='/.github' --exclude='/*.md' \
+            "$DIRECTORY/" "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v5
