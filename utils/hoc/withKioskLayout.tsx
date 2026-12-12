@@ -1,17 +1,17 @@
+import type { ComponentType, FC } from 'react';
 import { localizePath, withBasePath } from 'utils/sitePaths';
 import { useLanguage } from 'utils/useLanguageHook';
-import { FC } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 
 import InactivityModal from 'components/basecomponents/Kiosk/InactivityModal';
 import { useInactivityTimeout } from 'utils/useInactivityModal';
 
-const withKioskLayout = (Component: any) => {
+const withKioskLayout = <Props extends object,>(Component: ComponentType<Props>) => {
   const COUNTDOWN_TIME = 30 * 1000; // How long should the countdown be
   const INACTIVITY_TIME = 5 * 60 * 1000; // How long should the user be inactive before the countdown starts
 
-  const WrappedComponent: FC<JSX.Element> = (props) => {
+  const WrappedComponent: FC<Props> = (props) => {
     const router = useRouter();
     const { currentLanguage } = useLanguage();
     const { showModal, stayOnPage } = useInactivityTimeout(INACTIVITY_TIME, COUNTDOWN_TIME, localizePath('/kiosk', currentLanguage));

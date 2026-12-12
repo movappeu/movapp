@@ -2,7 +2,7 @@ import { withBasePath } from 'utils/sitePaths';
 import { NextPage, GetStaticProps } from 'next';
 import Image from 'next/image';
 import { getServerSideTranslations } from 'utils/localization';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 
 /** Components */
 import GameTile from '../../components/basecomponents/Kiosk/GameTile';

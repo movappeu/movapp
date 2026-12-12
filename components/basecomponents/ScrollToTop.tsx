@@ -1,4 +1,4 @@
-import { useScrollPosition } from '@n8tb1t/use-scroll-position';
+import { useWindowScrollPosition } from '@n8tb1t/use-scroll-position';
 import ChevronUp from 'public/icons/chevron-up.svg';
 import { useCallback, useState } from 'react';
 
@@ -13,13 +13,7 @@ export const ScrollToTop = () => {
 
   const [hideButton, setHideButton] = useState(true);
 
-  useScrollPosition(({ currPos }) => {
-    if (currPos.y < 0) {
-      setHideButton(false);
-    } else {
-      setHideButton(true);
-    }
-  });
+  useWindowScrollPosition(({ top }) => setHideButton(top));
 
   return (
     <button

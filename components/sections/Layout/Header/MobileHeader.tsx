@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import Image from 'next/legacy/image';
 import Link from 'components/basecomponents/SiteLink';
 import { useRouter } from 'next/router';

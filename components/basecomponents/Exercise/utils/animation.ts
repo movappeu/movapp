@@ -1,67 +1,68 @@
-import anime from 'animejs';
+import { animate } from 'animejs';
+
+const animateAndWait = (ref: HTMLElement, parameters: Parameters<typeof animate>[1]) => {
+  let resolveFinished: () => void = () => undefined;
+  const finished = new Promise<void>((resolve) => {
+    resolveFinished = resolve;
+  });
+  const instance = animate(ref, { ...parameters, onComplete: resolveFinished });
+  return Object.assign(instance, { finished });
+};
 
 export const animation = {
   click: (ref: HTMLElement) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration: 150,
       scale: 0.9,
-      easing: 'easeInOutSine',
-      direction: 'alternate',
+      ease: 'inOutSine',
+      alternate: true,
     }),
   selectCorrect: (ref: HTMLElement) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration: 600,
       background: 'hsl(86, 100%, 50%)',
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
   selectWrong: (ref: HTMLElement) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration: 600,
       background: 'hsl(0, 0%, 80%)',
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
   breathe: (ref: HTMLElement) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration: 600,
       opacity: 0.7,
-      easing: 'easeInOutSine',
-      direction: 'alternate',
+      ease: 'inOutSine',
+      alternate: true,
       loop: true,
     }),
   fade: (ref: HTMLElement, duration = 600, delay = 0) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration,
       delay,
       opacity: 0,
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
   show: (ref: HTMLElement, duration = 600, delay = 0) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration,
       delay,
       opacity: 1,
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
   diminish: (ref: HTMLElement, duration = 600, delay = 0) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration,
       delay,
       scale: 0,
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
   grow: (ref: HTMLElement, duration = 600, delay = 0) =>
-    anime({
-      targets: ref,
+    animateAndWait(ref, {
       duration,
       delay,
       scale: [0, 1],
-      easing: 'easeInOutSine',
+      ease: 'inOutSine',
     }),
 };

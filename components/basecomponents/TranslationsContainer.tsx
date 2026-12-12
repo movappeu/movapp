@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { TranslationComponent } from './TranslationComponent';
 import { forwardRef } from 'react';
 import { useLanguage } from 'utils/useLanguageHook';

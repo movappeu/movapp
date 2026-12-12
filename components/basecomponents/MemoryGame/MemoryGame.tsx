@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import Card from './MemoryGameCard';
 import { useLanguage } from 'utils/useLanguageHook';
 import loaderStyles from './MemoryGameThemeLoader.module.css';
@@ -27,7 +27,7 @@ const MemoryGame = () => {
   useTracking();
 
   const buttonRef = useCallback(
-    (buttonNode) => {
+    (buttonNode: HTMLButtonElement | null) => {
       if (buttonNode === null) return;
       setButtonRef(buttonNode);
     },

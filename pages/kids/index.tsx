@@ -1,5 +1,5 @@
 import { withBasePath } from 'utils/sitePaths';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useMemo } from 'react';
 import { Button } from '../../components/basecomponents/Button';
 import { TranslationJSON } from 'utils/Phrase_deprecated';

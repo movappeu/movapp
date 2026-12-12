@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { withBasePath } from 'utils/sitePaths';
 import React from 'react';
 import PlayIcon from '../../public/icons/stories-play.svg';
@@ -8,7 +9,7 @@ import { useLanguage } from 'utils/useLanguageHook';
 import { Flag } from './Flag';
 import StoryText from './StoryText';
 import { useStoryReader } from 'components/hooks/useStoryReader';
-import { Trans } from 'next-i18next';
+import { Trans } from 'react-i18next';
 import { StoryPhrase } from './Story/storyStore';
 import { usePlausible } from 'next-plausible';
 import { Platform } from '@types';

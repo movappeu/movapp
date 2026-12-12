@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 /* eslint-disable @next/next/no-img-element */
 import React, { useMemo, FunctionComponent } from 'react';
 import { getCountryVariant } from 'utils/locales';

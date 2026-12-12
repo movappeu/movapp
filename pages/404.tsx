@@ -1,6 +1,6 @@
 import type { GetStaticProps } from 'next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
+import { useTranslation } from 'react-i18next';
 import { usePlausible } from 'next-plausible';
 import NextErrorComponent from 'next/error';
 import { useRouter } from 'next/router';

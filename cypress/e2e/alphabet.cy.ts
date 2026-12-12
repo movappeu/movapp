@@ -1,25 +1,17 @@
-/// <reference types="Cypress" />
-
-import { checkHeaderLink } from "../support/cypressHelpers";
+/// <reference types="cypress" />
 
 describe('Test Movapp - Alphabet page', () => {
-    beforeEach(() => {
-      cy.visit('/alphabet');
-    });
-    
-    it('Test ukrainian version of alphabet', () => {
-        cy.contains('button', 'Ukrajinská abeceda').click()
-        cy.contains('button', 'Ukrajinská abeceda').parent().next()
-            .invoke('children')
-            .should('have.length', 33)
-    });
+  beforeEach(() => {
+    cy.visit('/alphabet');
+  });
 
-    
-    it('Test czech version of alphabet', () => {
-        cy.contains('button', 'Česká abeceda').click()
-        cy.contains('button', 'Česká abeceda').parent().next()
-            .invoke('children')
-            .should('have.length', 42)
-    })
+  it('Test ukrainian version of alphabet', () => {
+    cy.contains('button', 'Ukrajinská abeceda').click();
+    cy.contains('button', 'Ukrajinská abeceda').parent().next().invoke('children').should('have.length', 33);
+  });
+
+  it('Test czech version of alphabet', () => {
+    cy.contains('button', 'Česká abeceda').click();
+    cy.contains('button', 'Česká abeceda').parent().next().invoke('children').should('have.length', 42);
+  });
 });
-    

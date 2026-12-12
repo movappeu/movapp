@@ -1,6 +1,6 @@
 import './commands';
 
-if (Cypress.env('coverage')) {
+if (Cypress.expose('coverage')) {
   let pages: Set<object>;
 
   beforeEach(() => {
@@ -15,6 +15,11 @@ if (Cypress.env('coverage')) {
   });
 
   afterEach(() => {
-    if (pages.size > 0) cy.task('collectCoverage', Array.from(pages), { log: false });
+    cy.then(() => {
+      if (pages.size > 0) {
+        const coverage = Array.from(pages, (page) => JSON.stringify(page));
+        return cy.task('collectCoverage', coverage, { log: false });
+      }
+    });
   });
 }

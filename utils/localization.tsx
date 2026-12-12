@@ -1,6 +1,6 @@
 import type { GetStaticProps } from 'next';
 import type { ParsedUrlQuery } from 'querystring';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { getCountryVariant, Language } from './locales';
 
 export const getServerSideTranslations = (locale: string = getCountryVariant()) => serverSideTranslations(locale, ['common']);

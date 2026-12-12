@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { withBasePath } from 'utils/sitePaths';
 import Image from 'next/legacy/image';
 

@@ -29,12 +29,15 @@ jobs:
           - country: pl
             origin: https://pl.movapp.eu
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version-file: .nvmrc
           cache: npm
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
       - name: Build static site
         run: npm run build
         env:
@@ -42,7 +45,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ''
           NEXT_PUBLIC_SITE_ORIGIN: ${{ matrix.origin }}
       - name: Upload country export
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: movapp-${{ matrix.country }}
           path: out
@@ -51,7 +54,7 @@ jobs:
       - name: Read the Pages URL
         if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Verify the country domain
         if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
         env:
@@ -71,7 +74,7 @@ jobs:
           fi
       - name: Upload assigned country to Pages
         if: vars.MOVAPP_PAGES_COUNTRY == matrix.country
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
@@ -88,4 +91,4 @@ jobs:
     steps:
       - name: Deploy site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,10 +1,11 @@
+import type { JSX } from 'react';
 import React from 'react';
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 import { fetchDictionary } from 'utils/getDataUtils';
 import { getCountryVariant } from 'utils/locales';
 import SEO from 'components/basecomponents/SEO';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { getServerSideTranslations } from 'utils/localization';
 import { useRouter } from 'next/router';
 

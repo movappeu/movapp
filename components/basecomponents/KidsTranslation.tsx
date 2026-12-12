@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import { useCallback } from 'react';
-import { useTranslation, Trans } from 'next-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 
 /** Components */
 import PlayKidsIcon from '../../public/icons/play.svg';

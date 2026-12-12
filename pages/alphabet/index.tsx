@@ -1,6 +1,7 @@
+import type { JSX } from 'react';
 import { withBasePath } from 'utils/sitePaths';
 import { useLanguage } from 'utils/useLanguageHook';
-import { Trans, useTranslation } from 'next-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { AlphabetCard } from '../../components/basecomponents/AlphabetCard';
 import { LanguageSelect } from '../../components/basecomponents/LanguageSelect';

@@ -1,6 +1,6 @@
 import StaticThumbnail from 'components/basecomponents/StaticThumbnail';
 import Link from 'components/basecomponents/SiteLink';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { CountryVariant, getCountryVariant } from 'utils/locales';
 
 /** Components */

@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import avatar from '../../../public/icons/about/default_avatar.png';
 import studio from '../../../public/icons/about/Studio-N.png';
 import Image from 'next/image';

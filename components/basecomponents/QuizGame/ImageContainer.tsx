@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from 'utils/useLanguageHook';

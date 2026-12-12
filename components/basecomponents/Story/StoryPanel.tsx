@@ -1,7 +1,7 @@
 import { withBasePath } from 'utils/sitePaths';
 import Image from 'next/image';
 import Link from 'components/basecomponents/SiteLink';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { Story } from '@types';
 

@@ -1,6 +1,7 @@
 // QuizGame.js
 
 import React, { FC, useState, useMemo, useCallback, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { KidsTranslation } from 'components/basecomponents/KidsTranslation';
 import ImageContainer from 'components/basecomponents/QuizGame/ImageContainer';
 import { Phrase } from 'utils/getDataUtils';
@@ -9,7 +10,6 @@ import { AudioPlayer } from 'utils/AudioPlayer';
 import { withBasePath } from 'utils/sitePaths';
 import { shuffle } from 'utils/collectionUtils';
 import { DictionaryDataObject, getKidsCategory } from 'utils/getDataUtils';
-import Confetti from './ConfetiAnimation';
 import { usePlatform } from 'utils/usePlatform';
 import { Platform } from '@types';
 import { Category } from 'utils/narrator';
@@ -20,6 +20,7 @@ type QuizProps = {
 };
 
 const CHOICES_COUNT = 3;
+const Confetti = dynamic(() => import('./ConfetiAnimation'), { ssr: false });
 const getRandomIndex = (len = CHOICES_COUNT) => Math.floor(Math.random() * len);
 
 enum Sound {
