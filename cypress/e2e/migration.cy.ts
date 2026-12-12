@@ -63,6 +63,26 @@ describe(`Static hosting regression checks (${country})`, () => {
     cy.contains('main h1', uk.dictionary_page.title[country]).should('be.visible');
   });
 
+  it('keeps the dictionary search field white before and after scrolling', () => {
+    const checkSearchField = () => {
+      cy.get<HTMLInputElement>('#search').should(($input) => {
+        expect($input).to.have.css('background-color', 'rgb(255, 255, 255)');
+        const input = $input[0];
+        const placeholder = input.ownerDocument.defaultView?.getComputedStyle(input, '::placeholder');
+        expect(placeholder?.color).to.equal('rgb(156, 163, 175)');
+      });
+    };
+
+    cy.visit(url('/dictionary'));
+    checkSearchField();
+    cy.scrollTo(0, 600);
+    cy.window().its('scrollY').should('be.greaterThan', 0);
+    cy.get('#search').should(($input) => {
+      expect($input[0].getBoundingClientRect().top).to.be.closeTo(56, 1);
+    });
+    checkSearchField();
+  });
+
   it('finds phrases without accents and in Ukrainian, then restores categories after clearing', () => {
     cy.visit(url('/dictionary'));
     cy.get('#search').type(variant.search);
