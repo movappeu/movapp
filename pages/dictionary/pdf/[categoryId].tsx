@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React from 'react';
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
 import { getServerSideTranslations } from '../../../utils/localization';

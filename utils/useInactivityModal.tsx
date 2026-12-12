@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Router from 'next/router';
 
-export const useInactivityTimeout: any = (inactivityTime: number, actionTime: number, homeUrl: string) => {
+export const useInactivityTimeout = (inactivityTime: number, actionTime: number, homeUrl: string) => {
   const [showModal, setShowModal] = useState<boolean>(false);
   const inactivityTimeout = useRef<number | null>(null);
   const actionTimeout = useRef<number | null>(null);

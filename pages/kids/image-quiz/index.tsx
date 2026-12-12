@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { getCountryVariant } from 'utils/locales';
 import SEO from 'components/basecomponents/SEO';

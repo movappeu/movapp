@@ -1,11 +1,13 @@
-#markdown h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: black;
-  padding-bottom: 0.3rem;
+@layer base {
+  #markdown h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: black;
+    padding-bottom: 0.3rem;
+  }
 }
 
 #markdown h1 {

@@ -1,7 +1,11 @@
+import '@fontsource/roboto-mono/cyrillic-400.css';
+import '@fontsource/roboto-mono/latin-ext-400.css';
+import '@fontsource/roboto-mono/latin-400.css';
+import type { JSX } from 'react';
 import { DetailedHTMLProps, Fragment, InputHTMLAttributes, LabelHTMLAttributes, useState } from 'react';
 import { Button } from 'components/basecomponents/Button';
 import { Modal } from 'components/basecomponents/Modal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from 'utils/useLanguageHook';
 import { TiExport } from 'react-icons/ti';
 import { Category, Phrase } from '../../utils/getDataUtils';
@@ -52,7 +56,7 @@ const TextInput = ({ ...props }: InputHTMLAttributes<HTMLInputElement>) => (
   <input
     type="text"
     maxLength={CUSTOM_SEPARATOR_MAX_LENGTH}
-    className="rounded-md md:rounded-lg w-24 max-w-full px-2 text-dark-700 border-1 border-primary-blue outline-none shadow-s"
+    className="rounded-md md:rounded-lg w-24 max-w-full px-2 bg-white text-dark-700 border-1 border-primary-blue outline-hidden shadow-s"
     {...props}
   />
 );
@@ -227,7 +231,9 @@ const ExportTranslations = ({ triggerLabel, category, customName }: ExportTransl
 
         <h3 className="my-4">{t('export_translations.preview')}:</h3>
         <div className="bg-gray-100 border-1 border-gray-400 p-2">
-          <code className="whitespace-pre-wrap">{categories[0].slice(0, PREVIEW_PHRASES_COUNT)}</code>
+          <code className="whitespace-pre-wrap" style={{ fontFamily: '"Roboto Mono", monospace' }}>
+            {categories[0].slice(0, PREVIEW_PHRASES_COUNT)}
+          </code>
         </div>
 
         <div className="flex justify-evenly flex-wrap py-8">

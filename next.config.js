@@ -29,18 +29,6 @@ const nextConfig = {
       test: /\.svg$/,
       use: ['@svgr/webpack'],
     });
-    config.module.rules.push({
-      test: /\.(mp3)$/,
-      use: {
-        loader: 'file-loader',
-        options: {
-          publicPath: `${basePath}/_next/static/sounds/`,
-          outputPath: 'static/sounds/',
-          name: '[hash].[ext]',
-          esModule: false,
-        },
-      },
-    });
     return config;
   },
 };
@@ -50,7 +38,7 @@ module.exports = (phase) => {
     return {
       ...nextConfig,
       output: undefined,
-      images: { domains: ['data.movapp.eu'] },
+      images: { remotePatterns: [new URL('https://data.movapp.eu/**')] },
       async redirects() {
         return [
           ...Object.entries(redirects).map(([source, destination]) => ({

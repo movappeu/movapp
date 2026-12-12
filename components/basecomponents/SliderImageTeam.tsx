@@ -1,7 +1,8 @@
+import type { JSX } from 'react';
 import { useState } from 'react';
 import { BsChevronLeft, BsChevronRight } from 'react-icons/bs';
 import { RxDotFilled } from 'react-icons/rx';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
 
 export const SliderImageTeam = (): JSX.Element => {

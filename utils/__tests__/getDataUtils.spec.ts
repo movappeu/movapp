@@ -12,9 +12,6 @@ import {
   KIDS_CATEGORY_ID,
 } from '../getDataUtils';
 import { CountryVariant } from '../locales';
-import fetch, { Response } from 'node-fetch';
-
-jest.mock('node-fetch');
 
 // Create mock data for testing
 
@@ -56,7 +53,7 @@ const mockDictionaryData: DictionaryDataObject = {
 
 describe('Get Data Utils', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
   });
 
   describe('parseCategory', () => {
@@ -137,12 +134,8 @@ describe('Get Data Utils', () => {
 
   // Test fetching functions
   describe('fetching functions', () => {
-    const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
-
     it('should fetch dictionary data with hidden categories filtered out', async () => {
-      mockFetch.mockResolvedValueOnce({
-        json: () => Promise.resolve(mockDictionaryData),
-      } as unknown as Response);
+      jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json(mockDictionaryData));
 
       const dictionaryData = await fetchDictionary(mockCountryVariantCZ);
       expect(dictionaryData.categories.length).toEqual(0);

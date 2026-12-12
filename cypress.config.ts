@@ -5,19 +5,23 @@ const { combinedEnv } = loadEnvConfig(process.cwd());
 const collectCoverage = process.env.MOVAPP_COVERAGE === '1';
 
 export default defineConfig({
-  env: { ...combinedEnv, coverage: collectCoverage },
+  expose: {
+    coverage: collectCoverage,
+    NEXT_PUBLIC_COUNTRY_VARIANT: combinedEnv.NEXT_PUBLIC_COUNTRY_VARIANT ?? 'cs',
+  },
   projectId: 'f2ps33',
   e2e: {
     baseUrl: 'http://localhost:3000',
-    setupNodeEvents(on, config) {
+    async setupNodeEvents(on, config) {
       if (collectCoverage) {
-        require('./cypress/coverage.cjs')(on);
+        const { default: registerCoverage } = await import('./cypress/coverage.cjs');
+        registerCoverage(on);
       }
-      require('./cypress/visual.cjs')(on, config.env.updateVisualBaselines === true);
+      const { default: registerVisualTasks } = await import('./cypress/visual.cjs');
+      registerVisualTasks(on, config.expose.updateVisualBaselines === true || config.expose.updateVisualBaselines === 'true');
       on('before:browser:launch', (browser, launchOptions) => {
-        if (browser.name === 'electron' && browser.isHeadless) {
-          launchOptions.preferences.width = 1600;
-          launchOptions.preferences.height = 1120;
+        if (browser.family === 'chromium' && browser.name !== 'electron' && browser.isHeadless) {
+          launchOptions.args.push('--window-size=1920,1120', '--force-device-scale-factor=1');
         }
         return launchOptions;
       });

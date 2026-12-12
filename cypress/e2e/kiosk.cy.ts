@@ -1,3 +1,4 @@
+import { stubAudio } from '../support/audio';
 import { basePath, country, cs, expectPath, pl, sk, uk, url } from '../support/site';
 
 const messages = { cs, pl, sk }[country];
@@ -33,8 +34,39 @@ describe(`Kiosk (${country})`, () => {
     cy.visit(url('/uk/kiosk/game/pexeso'));
     cy.contains('button', uk.utils.new_game).should('be.visible');
     cy.get('img[alt="card back"]').should('have.length', 19);
-    cy.visit(url('/uk/kiosk/game/quiz'));
+    cy.visit(url('/uk/kiosk/game/quiz'), { onBeforeLoad: stubAudio });
     cy.get('button img[alt]:not([alt="Back"])').should('have.length', 3);
+    cy.get('@playedAudio').should('have.been.called');
+  });
+
+  it('keeps vocabulary cards within the kiosk on desktop and mobile', () => {
+    cy.visit(url('/kiosk/game/slovicka'));
+    const checkCards = (columnCount: number) => {
+      cy.get('.movapp-kiosk-scrollbar button > img[id]').should(($images) => {
+        expect($images.length).to.be.greaterThan(2);
+        const cards = [...$images].map((image) => image.getBoundingClientRect());
+        const pane = $images[0].closest('.movapp-kiosk-scrollbar')!.getBoundingClientRect();
+        expect(cards.filter((card) => card.top === cards[0].top)).to.have.length(columnCount);
+        for (const card of cards) {
+          expect(card.left).to.be.at.least(pane.left);
+          expect(card.right).to.be.at.most(pane.right);
+        }
+      });
+    };
+
+    checkCards(3);
+    cy.get('.movapp-kiosk-scrollbar').parent().should('have.css', 'padding', '0px 64px');
+    cy.get('button img[alt="Back"]').parent().should('have.css', 'padding', '0px 30px');
+    cy.contains('p', words[country]).parent().should('have.css', 'padding', '20px 0px');
+    cy.viewport(390, 844);
+    cy.visit(url('/kiosk'));
+    cy.get(gameLink('slovicka')).should('be.visible').click();
+    expectPath('/kiosk/game/slovicka');
+    checkCards(1);
+    cy.get('.movapp-kiosk-scrollbar').scrollTo('bottom');
+    cy.get('.movapp-kiosk-scrollbar button > img[id]').last().should('be.visible');
+    cy.get('button img[alt="Back"]').should('be.visible').click();
+    expectPath('/kiosk');
   });
 
   it('keeps the user in the game when requested and returns to the menu after the next timeout', () => {

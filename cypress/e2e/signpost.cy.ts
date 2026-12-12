@@ -1,7 +1,7 @@
 describe('Country signpost', { baseUrl: null }, () => {
   it('displays the language choices, their images and the contact link', () => {
     cy.intercept('https://plausible.io/**', { body: '' });
-    cy.visit(Cypress.env('signpostUrl') || 'singpost/index.html');
+    cy.visit(Cypress.expose('signpostUrl') || 'singpost/index.html');
     cy.contains('h1', 'We are Movapp.').should('be.visible');
     for (const [domain, flag] of [
       ['movapp.cz', 'Czech'],

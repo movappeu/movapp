@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { forwardRef } from 'react';
 
 interface SearchInputProps {
@@ -26,7 +27,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           id={id}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={placeholder}
-          className={`rounded-md md:rounded-lg  focus:border-yellow-400 box-border w-full h-[44px] focus:border-2 py-2 px-3 text-dark-700 border-1 border-primary-blue outline-none shadow-s`}
+          className="rounded-md md:rounded-lg focus:border-yellow-400 box-border w-full h-[44px] focus:border-2 py-2 px-3 bg-white text-dark-700 placeholder:text-[#9ca3af] border-1 border-primary-blue outline-hidden shadow-s"
         />
         {value?.trim() && (
           <button

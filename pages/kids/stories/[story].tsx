@@ -1,7 +1,7 @@
 import { getServerSideTranslations } from 'utils/localization';
 import React, { ReactNode } from 'react';
 import Link from 'components/basecomponents/SiteLink';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from 'utils/useLanguageHook';
 import SEO from 'components/basecomponents/SEO';
 import StoryReader from '../../../components/basecomponents/StoryReader';

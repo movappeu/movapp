@@ -8,7 +8,7 @@ module.exports = (on) => {
 
   on('task', {
     collectCoverage(pages) {
-      pages.forEach((page) => coverage.merge(page));
+      pages.forEach((page) => coverage.merge(JSON.parse(page)));
       return null;
     },
   });

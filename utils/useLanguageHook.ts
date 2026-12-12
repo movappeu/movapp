@@ -1,5 +1,5 @@
 import { getCountryVariant, Language } from 'utils/locales';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 
 export const useLanguage = () => {
   const { i18n } = useTranslation();

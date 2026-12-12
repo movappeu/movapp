@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { AiFillApple } from 'react-icons/ai';
 
 export const DOWNLOAD_IOS_URL = 'https://apps.apple.com/app/apple-store/id1617768476?pt=124252508&ct=web-movappcz&mt=8';

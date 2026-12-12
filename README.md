@@ -37,7 +37,9 @@ The web uses [Next.js](https://nextjs.org/) to build static HTML for GitHub Page
 ```bash
 git clone https://github.com/cesko-digital/movapp.git
 cd movapp
-npm install
+nvm install
+npm install --global npm@12.2.3
+npm ci
 npm run dev
 ```
 
@@ -45,9 +47,13 @@ Run tests:
 
 ```bash
 npm test
+npm run typecheck
+npm run lint
 ```
 
-Run the browser tests with Node.js 18, the version used in CI. Start the app in one terminal and run Cypress in another.
+Use the Node.js version in `.nvmrc` for local work and CI. `npm ci` installs the Cypress binary and the Chrome for Testing version selected by Puppeteer. Start the app in one terminal and run Cypress in another.
+
+`npm run typecheck` and the development watcher use TypeScript 7. ESLint uses TypeScript 6 until `typescript-eslint` supports TypeScript 7 as a peer dependency.
 
 ```bash
 npm run dev:app
@@ -73,18 +79,18 @@ In a second terminal:
 
 ```bash
 NEXT_PUBLIC_COUNTRY_VARIANT=sk CYPRESS_BASE_URL=http://127.0.0.1:3000/movapp \
-  npm run test:e2e -- --env 'checkPdfDownloads=true,signpostUrl=http://127.0.0.1:3000/movapp/singpost/' \
+  npm run test:e2e -- --expose 'checkPdfDownloads=true,signpostUrl=http://127.0.0.1:3000/movapp/singpost/' \
   --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
 ```
 
-For the Czech export at the root, run all end-to-end specs and the visual comparisons. The visual comparisons use Cypress's bundled Electron on Linux. The baselines cover page layouts, mobile navigation, print layouts, and learning activities.
+For the Czech export at the root, run all end-to-end specs and the visual comparisons. CI uses Chrome for Testing on Ubuntu 26.04 ARM64 for visual comparisons. Use the same environment to update the baselines. They cover page layouts, mobile navigation, print layouts, and learning activities.
 
 ```bash
-npm run test:e2e -- --env checkPdfDownloads=true
+npm run test:e2e -- --expose checkPdfDownloads=true
 npm run test:visual
 ```
 
-If an intentional change affects a screenshot, run `npm run test:visual -- --env updateVisualBaselines=true` and review the PNG changes in `cypress/visual/baselines`. Pixel differences produce a diff image next to the current screenshot in `cypress/screenshots`.
+If an intentional change affects a screenshot, run `npm run test:visual -- --expose updateVisualBaselines=true` and review the PNG changes in `cypress/visual/baselines`. Pixel differences produce a diff image next to the current screenshot in `cypress/screenshots`.
 
 ### GitHub Pages
 

@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import { AudioPlayer } from 'utils/AudioPlayer';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useRef } from 'react';
 import PlayIcon from '../../public/icons/play.svg';
 import { TranslationDataObject } from '../../utils/getDataUtils';

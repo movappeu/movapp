@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'fs/promises';
 import { join } from 'path';
+import type { Root } from 'mdast';
 import rehypeExternalLinks from 'rehype-external-links';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
@@ -36,7 +37,7 @@ export const getWikiPage = async (slug: string, language: Language) => {
   const html = unified()
     .use(remarkParse)
     .use(remarkGfm)
-    .use(() => (tree) => {
+    .use(() => (tree: Root) => {
       const updateHref = (node: { url: string }) => {
         node.url = getWikiHref(node.url, language);
       };

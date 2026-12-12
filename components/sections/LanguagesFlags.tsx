@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { ReactNode } from 'react';
 import { CountryVariant, getCountryVariant } from 'utils/locales';
 import CzFlag from '../../public/icons/cz-flag.svg';

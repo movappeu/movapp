@@ -64,8 +64,8 @@ export type Card = {
   sound: string;
   image: string;
   text: string;
-  frontRef: React.LegacyRef<HTMLDivElement> | null;
-  backRef: React.LegacyRef<HTMLDivElement> | null;
+  frontRef: HTMLDivElement | null;
+  backRef: HTMLDivElement | null;
 };
 
 export type Theme = {
@@ -96,7 +96,7 @@ export interface GameStore {
   selectedCards: SelectedCards;
   scene: Scene;
   controlsDisabled: boolean;
-  buttonRef: React.Ref<HTMLButtonElement> | null;
+  buttonRef: HTMLButtonElement | null;
   init: () => void;
   restart: () => void;
   getTheme: () => Theme;
@@ -104,9 +104,9 @@ export interface GameStore {
   setLang: (lang: { currentLanguage: Language; otherLanguage: Language }) => void;
   selectCard: (card: Card) => void;
   isSelected: (cardId: Card['id']) => boolean;
-  setCardFrontRef: (cardId: Card['id'], ref: React.LegacyRef<HTMLDivElement>) => void;
-  setCardBackRef: (cardId: Card['id'], ref: React.LegacyRef<HTMLDivElement>) => void;
-  setButtonRef: (ref: React.Ref<HTMLButtonElement>) => void;
+  setCardFrontRef: (cardId: Card['id'], ref: HTMLDivElement) => void;
+  setCardBackRef: (cardId: Card['id'], ref: HTMLDivElement) => void;
+  setButtonRef: (ref: HTMLButtonElement) => void;
 }
 
 export const useGameStore = create<GameStore>((set, get) => {

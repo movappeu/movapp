@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import type { NextPage } from 'next';
 export { getStaticProps } from 'utils/localization';
 import Link from 'components/basecomponents/SiteLink';
@@ -18,6 +18,7 @@ import { ReactNode } from 'react';
 import { AppsButtons } from 'components/sections/AppsButtons';
 import { LanguagesFlags } from 'components/sections/LanguagesFlags';
 import dynamic from 'next/dynamic';
+import { withBasePath } from 'utils/sitePaths';
 
 const HEARTS_IMAGE: Record<CountryVariant, ReactNode> = {
   cs: <Image src={HeartsUkraine_CZ} alt="Česká a Ukrajinská vlajka v srdcích." width={140} height={164} />,
@@ -44,8 +45,8 @@ const Home: NextPage = () => {
       {DISPLAY_YOUTUBE_BANNER ? (
         <YoutubeLinkBanner />
       ) : (
-        <div className="bg-homepage-hero bg-center pt-20 pl-4 pr-4 bg-cover pb-[10rem]">
-          <h1 className="text-center max-w-3xl m-auto pt-12 pb-12 text-primary-blue text-3xl sm:text-4xl leading-snug">
+        <div className="bg-center pt-20 pl-4 pr-4 bg-cover pb-[10rem]" style={{ backgroundImage: `url(${withBasePath('/icons/movapp-bg.svg')})` }}>
+          <h1 className="text-center max-w-3xl m-auto pt-12 pb-12 text-primary-blue text-3xl sm:text-4xl leading-snug sm:leading-10">
             {t(`homepage.title.${getCountryVariant()}`)}
           </h1>
         </div>

@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import { useCallback } from 'react';
-import { useTranslation, Trans } from 'next-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 
 /** Components */
 import PlayKidsIcon from '../../public/icons/play.svg';
@@ -101,7 +102,7 @@ export const KidsTranslation = ({
 
   /** Kids Translation for kids kiosk */
   const renderForKiosk = () => {
-    const playButtonClasses = `flex grow  ${language === 'uk' ? `bg-[${KIOSK_BG_COLOR_UK}]` : `bg-[${KIOSK_BG_COLOR_OTHER}]`} ${
+    const playButtonClasses = `flex min-w-0 grow px-2 @min-[56rem]:px-0 ${language === 'uk' ? `bg-[${KIOSK_BG_COLOR_UK}]` : `bg-[${KIOSK_BG_COLOR_OTHER}]`} ${
       isActive ? 'flex-row w-full justify-center items-center h-[122px]' : 'flex-col justify-between items-center py-5 w-1/2'
     }`;
     return (
@@ -109,7 +110,7 @@ export const KidsTranslation = ({
         <div className="flex items-center mb-2 z-50">
           <Flag language={language} width={50} height={50} className={'mr-3'} />
         </div>
-        <p className={`text-center font-semibold ${isActive ? 'text-2xl' : ''}`}>{translation}</p>
+        <p className={`wrap-anywhere text-center font-semibold ${isActive ? 'text-2xl' : ''}`}>{translation}</p>
       </div>
     );
   };

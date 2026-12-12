@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { TranslationContainer as TranslationContainer } from 'components/basecomponents/TranslationsContainer';
 import { Phrase } from '../../utils/getDataUtils';
 
