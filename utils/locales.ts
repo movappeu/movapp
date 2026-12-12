@@ -1,7 +1,13 @@
-import { TFuncKey } from 'i18next';
+import common from '../public/locales/uk/common.json';
+
+type NestedTranslationKey<T> = {
+  [Key in keyof T & string]: T[Key] extends Record<string, unknown>
+    ? `${Key}.${NestedTranslationKey<T[Key]>}`
+    : Key;
+}[keyof T & string];
 
 /** Use this type for strings passed to next-i18next translation functions like `t` */
-export type TranslationId = TFuncKey<'common'>;
+export type TranslationId = NestedTranslationKey<typeof common>;
 
 /**
  * Our site has multiple country variants, each containing two locales/languages:

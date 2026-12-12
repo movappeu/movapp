@@ -1,14 +1,7 @@
-const { readdir, readFile, mkdir, writeFile } = require('node:fs/promises');
+const { readdir, mkdir } = require('node:fs/promises');
 const path = require('node:path');
-const { decodeBuffer, encodeWebp, resize, rotate } = require('next/dist/server/lib/squoosh/impl');
-const { getOrientation, Orientation } = require('next/dist/compiled/get-orientation');
+const sharp = require('sharp');
 const { thumbnailSizes, thumbnailPath, originalPhotos } = require('../utils/thumbnails.cjs');
-
-const rotations = {
-  [Orientation.RIGHT_TOP]: 1,
-  [Orientation.BOTTOM_RIGHT]: 2,
-  [Orientation.LEFT_BOTTOM]: 3,
-};
 
 async function buildThumbnails(directory, extension, displayWidth) {
   const files = await readdir(path.join('out', directory));
@@ -16,16 +9,11 @@ async function buildThumbnails(directory, extension, displayWidth) {
     const source = `${directory}/${file}`;
     if (originalPhotos.includes(source)) continue;
 
-    const buffer = await readFile(path.join('out', source));
-    const orientation = rotations[await getOrientation(buffer)];
-    const decoded = await decodeBuffer(buffer);
-    const original = orientation ? await rotate(decoded, orientation) : decoded;
+    const original = sharp(path.join('out', source)).autoOrient();
     for (const width of thumbnailSizes[displayWidth]) {
       const target = path.join('out', thumbnailPath(source, width));
-      const image = original.width > width ? await resize({ image: original, width, height: 0 }) : original;
-      const optimized = await encodeWebp(image, { quality: 75 });
       await mkdir(path.dirname(target), { recursive: true });
-      await writeFile(target, optimized);
+      await original.clone().resize({ width, withoutEnlargement: true }).webp({ quality: 75 }).toFile(target);
     }
   }
 }

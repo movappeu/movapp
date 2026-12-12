@@ -1,13 +1,16 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 const fs = require('node:fs');
 const path = require('node:path');
-const pixelmatch = require('pixelmatch');
 const { PNG } = require('pngjs');
 
 const baselineFolder = path.join(__dirname, 'visual', 'baselines');
 
 module.exports = (on, updateBaselines) => {
+  let pixelmatch;
+
   on('task', {
-    compareScreenshot({ name, screenshotPath }) {
+    async compareScreenshot({ name, screenshotPath }) {
+      pixelmatch ??= (await import('pixelmatch')).default;
       if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Invalid screenshot name: ${name}`);
       const baselinePath = path.join(baselineFolder, `${name}.png`);
 

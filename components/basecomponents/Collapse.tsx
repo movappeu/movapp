@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { ReactElement, useEffect, useState } from 'react';
 import ChevronDown from 'public/icons/chevron-down.svg';
 import ChevronRight from 'public/icons/chevron-right.svg';

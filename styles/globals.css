@@ -1,37 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-* {
-  font-family: 'Roboto', 'Source Sans Pro';
-  scroll-margin: 116px 0 0 0;
+@import 'tailwindcss' source(none);
+@source '../pages';
+@source '../components';
+@source '../utils';
+
+@theme {
+  --shadow-xs: 0px 1px 2px rgb(16 24 40 / 5%);
+  --shadow-s: 0px 2px 2px rgb(0 0 0 / 2%), 0px 4px 13px rgb(0 0 0 / 3%);
+  --shadow-m: 0px 4px 7px -2px rgb(16 24 40 / 3%), 0px 12px 24px -4px rgb(16 24 40 / 3%);
+  --shadow-l: 0px 4px 6px -2px rgb(16 24 40 / 5%), 0px 12px 16px -4px rgb(16 24 40 / 10%);
+  --shadow-xl: 0px 8px 8px -4px rgb(16 24 40 / 4%), 0px 20px 24px -4px rgb(16 24 40 / 10%);
+  --shadow-xxl: 0px 8px 8px -4px rgb(16 24 40 / 4%), 0px 24px 48px -12px rgb(16 24 40 / 25%);
+  --shadow-xxxl: 0px 8px 8px -4px rgb(16 24 40 / 4%), 0px 24px 48px -12px rgb(16 24 40 / 25%);
+  --shadow-around: 5px 5px 12px 0px rgb(16 24 40 / 25%);
+  --shadow-czech: 0px 0px 32px 6px #f4768d;
+  --shadow-ukraine: 0px 0px 32px 6px #ffd500;
+  --color-primary-blue: #013abd;
+  --color-primary-yellow: #ffd500;
+  --color-primary-red: #e42d00;
+  --color-primary-grey: #f5f5f5;
+  --color-primary-black: #2d2d2d;
+  --color-primary-green: #91ff00;
+  --color-kiosk-yellow: #fff7d4;
+  --color-kiosk-red: #ffe1de;
+  --color-primary-light-blue: #64a5da;
 }
 
-h1 {
-  font-weight: 700;
-  line-height: 40px;
-  font-size: 32px;
-  margin: 1rem 0;
-}
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
 
-h2 {
-  font-weight: 700;
-  line-height: 36px;
-  font-size: 28px;
-  margin: 1rem 0;
-}
+  button:not(:disabled), [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 
-@media screen and (max-width: 640px) {
+  * {
+    font-family: 'Roboto', 'Source Sans Pro';
+    scroll-margin: 116px 0 0 0;
+  }
+
   h1 {
     font-weight: 700;
-    line-height: 30px;
-    font-size: 24px;
-    margin: 0.5rem 0;
+    line-height: 40px;
+    font-size: 32px;
+    margin: 1rem 0;
   }
+
   h2 {
     font-weight: 700;
-    line-height: 26px;
-    font-size: 20px;
+    line-height: 36px;
+    font-size: 28px;
     margin: 1rem 0;
+  }
+
+  @media screen and (max-width: 640px) {
+    h1 {
+      line-height: 30px;
+      font-size: 24px;
+      margin: 0.5rem 0;
+    }
+
+    h2 {
+      line-height: 26px;
+      font-size: 20px;
+    }
   }
 }
 

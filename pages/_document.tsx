@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import NextDocument, { DocumentContext, Html, Main, NextScript, Head } from 'next/document';
 import { getCountryVariant } from 'utils/locales';
 import { isUkrainianPath, withBasePath } from 'utils/sitePaths';

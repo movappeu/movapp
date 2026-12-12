@@ -1,15 +1,14 @@
 import { getCountryVariant, Language, CountryVariant } from './locales';
-import fetch from 'node-fetch';
 
 const BASE_API_URL = process.env.BASE_API_URL || 'https://data.movapp.eu';
 export const KIDS_CATEGORY_ID = 'recSHyEn6N0hAqUBp';
 
 const buildRequests = new Map<string, Promise<unknown>>();
 
-async function fetchData<T>(filename: string): Promise<T> {
+const fetchData = async <T>(filename: string): Promise<T> => {
   const url = `${BASE_API_URL}/${filename}`;
   const request = async () => {
-    const response = await fetch(url);
+    const response = await globalThis.fetch(url);
     if (response.ok === false) throw new Error(`Movapp data request failed: ${response.status} ${url}`);
     return (await response.json()) as T;
   };

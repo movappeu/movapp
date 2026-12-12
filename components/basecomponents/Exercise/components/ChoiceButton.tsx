@@ -27,9 +27,9 @@ export const ChoiceButton = forwardRef(
     }: ChoiceButtonProps,
     ref: React.Ref<HTMLButtonElement | null>
   ) => {
-    const choiceRef = useRef(null);
+    const choiceRef = useRef<HTMLButtonElement>(null);
 
-    useImperativeHandle(ref, () => choiceRef.current);
+    useImperativeHandle(ref, () => choiceRef.current as HTMLButtonElement);
 
     return (
       <Button

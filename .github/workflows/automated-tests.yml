@@ -10,18 +10,23 @@ jobs:
     name: Lint and unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version-file: .nvmrc
           cache: npm
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+          PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test -- --runInBand
 
   cypress:
     name: Static site tests (${{ matrix.country }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     strategy:
       fail-fast: false
       matrix:
@@ -37,11 +42,12 @@ jobs:
       NEXT_PUBLIC_BASE_PATH: ${{ matrix.base-path }}
       CYPRESS_BASE_URL: http://127.0.0.1:3000${{ matrix.base-path }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version-file: .nvmrc
           cache: npm
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
       - run: npm run build
       - name: Run Cypress against the export
@@ -50,17 +56,17 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --output /dev/null --retry 5 --retry-connrefused --retry-delay 1 "$CYPRESS_BASE_URL/"
-          cypress_env="checkPdfDownloads=true,signpostUrl=$CYPRESS_BASE_URL/singpost/"
+          cypress_expose="checkPdfDownloads=true,signpostUrl=$CYPRESS_BASE_URL/singpost/"
 
           if [[ "$NEXT_PUBLIC_COUNTRY_VARIANT" == cs ]]; then
-            npm run test:e2e -- --env "$cypress_env"
+            npm run test:e2e -- --expose "$cypress_expose"
             npm run test:visual
           else
-            npm run test:e2e -- --env "$cypress_env" --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
+            npm run test:e2e -- --expose "$cypress_expose" --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
           fi
       - name: Upload screenshots on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-screenshots-${{ matrix.country }}
           path: cypress/screenshots

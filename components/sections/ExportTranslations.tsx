@@ -1,7 +1,8 @@
+import type { JSX } from 'react';
 import { DetailedHTMLProps, Fragment, InputHTMLAttributes, LabelHTMLAttributes, useState } from 'react';
 import { Button } from 'components/basecomponents/Button';
 import { Modal } from 'components/basecomponents/Modal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from 'utils/useLanguageHook';
 import { TiExport } from 'react-icons/ti';
 import { Category, Phrase } from '../../utils/getDataUtils';
@@ -52,7 +53,7 @@ const TextInput = ({ ...props }: InputHTMLAttributes<HTMLInputElement>) => (
   <input
     type="text"
     maxLength={CUSTOM_SEPARATOR_MAX_LENGTH}
-    className="rounded-md md:rounded-lg w-24 max-w-full px-2 text-dark-700 border-1 border-primary-blue outline-none shadow-s"
+    className="rounded-md md:rounded-lg w-24 max-w-full px-2 text-dark-700 border-1 border-primary-blue outline-hidden shadow-s"
     {...props}
   />
 );

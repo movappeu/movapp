@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 
 const openKidsPage = (linkLabel: string) => {
   cy.visit('/');

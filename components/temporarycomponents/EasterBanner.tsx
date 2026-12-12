@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import Image from 'next/legacy/image';
 import ColouredEggs from '../../public/icons/coloured-eggs.png';
 import EggsIcon from '../../public/icons/eggs-icon.svg';

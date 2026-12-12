@@ -25,7 +25,7 @@ const MemoryGameCard = ({
   selectCard,
 }: MemoryGameCardProps) => {
   const frontRef = useCallback(
-    (node) => {
+    (node: HTMLDivElement | null) => {
       if (node === null) return;
       setCardFrontRef(card.id, node);
     },
@@ -33,7 +33,7 @@ const MemoryGameCard = ({
   );
 
   const backRef = useCallback(
-    (node) => {
+    (node: HTMLDivElement | null) => {
       if (node === null) return;
       setCardBackRef(card.id, node);
     },

@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 import { checkHeaderLink, checkVisibility } from '../support/cypressHelpers';
 
 describe('Test Movapp - Home page', () => {
@@ -23,7 +23,6 @@ describe('Test Movapp - Home page', () => {
     checkHeaderLink('Wiki', '/wiki');
     checkHeaderLink('O nás', '/about');
     checkHeaderLink('Kontakty', '/contacts');
-    
 
     cy.contains('header button', 'Pro děti').invoke('text').should('equal', 'Pro děti');
   });
@@ -41,27 +40,30 @@ describe('Test Movapp - Home page', () => {
     cy.contains('Polski').should('be.visible');
   });
 
-  it('Test of the footer of the page', function(){
+  it('shows the scroll to top button after scrolling and hides it at the top', () => {
+    cy.get('button.shadow-around').should('have.class', 'scale-0');
+    cy.scrollTo('bottom');
+    cy.get('button.shadow-around').should('not.have.class', 'scale-0').click();
+    cy.window().its('scrollY').should('equal', 0);
+    cy.get('button.shadow-around').should('have.class', 'scale-0');
+  });
+
+  it('Test of the footer of the page', () => {
     cy.contains('facebook').should('have.attr', 'href').and('include', 'facebook');
     cy.contains('instagram').should('have.attr', 'href').and('include', 'instagram');
     cy.contains('twitter').should('have.attr', 'href').and('include', 'twitter');
     cy.contains('linkedin').should('have.attr', 'href').and('include', 'linkedin');
     cy.contains('telegram').should('have.attr', 'href').and('include', 't.me/movappcz');
-    
-  
+
     cy.contains('Pomáhej Ukrajině').should('have.attr', 'href').and('include', 'pomahejukrajine');
     cy.contains('Stojíme za Ukrajinou').should('have.attr', 'href').and('include', 'stojimezaukrajinou');
     cy.contains('Česko.Digital').should('have.attr', 'href').and('include', 'cesko.digital');
 
-    cy.contains('footer button', 'Našli jste chybu nebo máte návrh na zlepšení?').invoke('text').should('equal', 'Našli jste chybu nebo máte návrh na zlepšení?');
+    cy.contains('footer button', 'Našli jste chybu nebo máte návrh na zlepšení?')
+      .invoke('text')
+      .should('equal', 'Našli jste chybu nebo máte návrh na zlepšení?');
 
     cy.contains('GitHub').should('have.attr', 'href').and('include', 'github');
     cy.contains('CC BY-NC 4.0 Mezinárodní').should('have.attr', 'href').and('include', 'creativecommons');
-   
-
-    
- 
-    
-  })
-
-})
+  });
+});

@@ -18,7 +18,7 @@ export const ActionButton = forwardRef(
     { children, inactive = false, onClick, onClickAsync, onClickFinished, action, ...rest }: ActionButtonProps,
     ref: React.Ref<HTMLButtonElement | null>
   ) => {
-    const btnRef = useRef(null);
+    const btnRef = useRef<HTMLButtonElement>(null);
     const { t } = useTranslation();
     const home = useExerciseStore((state) => state.home);
     const start = useExerciseStore((state) => state.start);
@@ -30,7 +30,7 @@ export const ActionButton = forwardRef(
     const actions = { nextExercise, home, start };
     const labels = { nextExercise: t('exercise_page.next'), home: t('exercise_page.home'), start: t('exercise_page.play_the_game') };
 
-    useImperativeHandle(ref, () => btnRef.current);
+    useImperativeHandle(ref, () => btnRef.current as HTMLButtonElement);
 
     useEffect(() => {
       mounted.current = true;
