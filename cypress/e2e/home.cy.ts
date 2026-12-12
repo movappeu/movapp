@@ -10,6 +10,9 @@ describe('Test Movapp - Home page', () => {
     cy.get('h1').as('heading');
     cy.get('@heading').should('contain.text', 'Naučte se základy češtiny a ukrajinštiny pro běžné životní situace');
     cy.get('@heading').invoke('text').should('not.be.empty');
+    cy.get('@heading').should('have.css', 'line-height', '40px');
+    cy.viewport(390, 844);
+    cy.get('@heading').should('have.css', 'line-height', '41.25px');
   });
 
   it('Test that page has a correct title', () => {

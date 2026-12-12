@@ -106,7 +106,7 @@ const StoryReader = ({ titleCurrent, titleOther, id, phrases }: StoryReaderProps
             type="range"
             min="0"
             max="100"
-            className="w-full ml-2 mr-2"
+            className="w-full ml-2 mr-2 bg-white"
             step="1"
             value={seekValue}
             onChange={(e) => {

@@ -20,7 +20,7 @@ describe(`Learning audio and games (${country})`, () => {
   if (country !== 'pl') {
     it('can play and pause the story audio', () => {
       cy.visit(url('/kids/stories/cervena-karkulka'), { onBeforeLoad: (window) => stubAudio(window, false) });
-      cy.get('.controls input[type="range"]').should('be.visible');
+      cy.get('.controls input[type="range"]').should('be.visible').and('have.css', 'background-color', 'rgb(255, 255, 255)');
       cy.get('.controls button').eq(2).click();
       cy.get('@playedAudio').should('have.been.calledWith', 'https://data.movapp.eu/bilingual-reading/cervena-karkulka-uk.mp3');
       cy.get('@pauseAudio')
