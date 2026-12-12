@@ -52,17 +52,27 @@ jobs:
       - run: npm ci
         env:
           CYPRESS_INSTALL_BINARY: 0
-      - name: Build static site
-        run: npm run build
+      - name: Build domain and project exports
         env:
           NEXT_PUBLIC_COUNTRY_VARIANT: ${{ matrix.country }}
-          NEXT_PUBLIC_BASE_PATH: ''
-          NEXT_PUBLIC_SITE_ORIGIN: ${{ matrix.origin }}
-      - name: Upload country export
+          DOMAIN_ORIGIN: ${{ matrix.origin }}
+          PROJECT_PATH: /${{ matrix.repository }}
+        run: |
+          build_site() {
+            local destination="$RUNNER_TEMP/exports/$1"
+            NEXT_PUBLIC_SITE_ORIGIN="$2" NEXT_PUBLIC_BASE_PATH="$3" npm run build
+            test -s out/uk/index.html
+            grep -Fq "href=\"$3/_next/static/css/" out/index.html
+            mv out "$destination"
+          }
+          mkdir -p "$RUNNER_TEMP/exports"
+          build_site domain "$DOMAIN_ORIGIN" ""
+          build_site project https://movappeu.github.io "$PROJECT_PATH"
+      - name: Upload country exports
         uses: actions/upload-artifact@v7
         with:
           name: movapp-${{ matrix.country }}
-          path: out
+          path: ${{ runner.temp }}/exports
           include-hidden-files: true
           if-no-files-found: error
       - name: Check publishing credentials
@@ -86,10 +96,10 @@ jobs:
       - name: Publish country export
         if: steps.publish.outputs.enabled == 'true'
         run: |
-          test -s out/index.html
-          test -s out/uk/index.html
+          test -s "$RUNNER_TEMP/exports/domain/index.html"
+          test -s "$RUNNER_TEMP/exports/project/index.html"
           test -s country/.github/workflows/pages.yml
-          rsync -a --delete --exclude='/.git' --exclude='/.github' out/ country/
+          rsync -a --delete --exclude='/.git' --exclude='/.github' "$RUNNER_TEMP/exports/" country/
           cd country
           git add -A
           if git diff --cached --quiet; then exit 0; fi

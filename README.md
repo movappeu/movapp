@@ -103,11 +103,11 @@ Select **GitHub Actions** as the Pages source in each repository. Set the [custo
 | `movapp-sk` | `sk.movapp.eu` | Slovak (`sk`) |
 | `movapp-pl` | `pl.movapp.eu` | Polish (`pl`) |
 
-A push to `main` in `movapp` deploys the selector and builds the three country sites. Each build saves its export as a workflow artifact. You can also run **Build and deploy Movapp to GitHub Pages** manually from `main`.
+A push to `main` in `movapp` deploys the selector and builds the three country sites. Each country artifact contains two exports. `domain/` uses the custom domain root. `project/` uses the GitHub Pages repository path, such as `/movapp-cz`. Next.js embeds this path in the browser scripts at build time. The shared workflow selects the export from the Pages base path. After a custom domain change, run **Deploy country site** again to apply the new path. You can also run **Build and deploy Movapp to GitHub Pages** manually from `main`.
 
 To enable automatic country updates, set the Actions secret `MOVAPP_PUBLISH_TOKEN` in `movapp`. Use a fine-grained GitHub token with **Contents** read and write access to the three country repositories. Without the secret, the workflow reports a warning and leaves the country branches unchanged.
 
-Each country repository must have a `main` branch with `.github/workflows/pages.yml` that calls `movappeu/movapp/.github/workflows/deploy-static.yml` at a pinned commit. When you change the shared deployment steps, update the commit in all three callers. The publisher replaces the site files at the branch root and preserves `.github/`. Make content changes in `movapp`. A country push deploys the committed export without a build. To deploy it again, run **Deploy country site** from `main` in that repository.
+Each country repository must have a `main` branch with `.github/workflows/pages.yml` that calls `movappeu/movapp/.github/workflows/deploy-static.yml` at a pinned commit. When you change the shared deployment steps, update the commit in all three callers. The publisher updates both export directories and preserves `.github/`. Make content changes in `movapp`. A country push deploys the committed export without a build. To deploy it again, run **Deploy country site** from `main` in that repository.
 
 `vercel.json` disables automatic Vercel deployments from Git. GitHub Actions publishes the static site to GitHub Pages.
 
