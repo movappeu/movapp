@@ -1,7 +1,7 @@
 import { getServerSideTranslations } from 'utils/localization';
 import React from 'react';
 import { GetStaticProps } from 'next';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 
 import StoriesList from 'components/basecomponents/Story/StoriesList';
 import SEO from 'components/basecomponents/SEO';

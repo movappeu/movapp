@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 export const checkHeaderLink = (text: string, href: string) => {
   cy.contains('header a', text)
     .should('be.visible')

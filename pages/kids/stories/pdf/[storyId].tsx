@@ -1,6 +1,7 @@
+import type { JSX } from 'react';
 import { absoluteSiteUrl, localizePath, withBasePath } from 'utils/sitePaths';
 import { getServerSideTranslations } from 'utils/localization';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { FunctionComponent } from 'react';
 import { getCountryVariant } from 'utils/locales';

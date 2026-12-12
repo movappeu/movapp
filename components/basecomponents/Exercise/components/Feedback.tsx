@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useLanguage } from 'utils/useLanguageHook';
 import { Modal } from 'components/basecomponents/Modal';

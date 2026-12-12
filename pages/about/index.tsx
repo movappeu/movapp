@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import { withBasePath } from 'utils/sitePaths';
-import { useTranslation, Trans } from 'next-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { getCountryVariant } from 'utils/locales';
 import { useLanguage } from 'utils/useLanguageHook';
 import SEO from 'components/basecomponents/SEO';

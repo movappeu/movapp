@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 
 import type { DictionaryDataObject } from '../../utils/getDataUtils';
 

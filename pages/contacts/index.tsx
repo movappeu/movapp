@@ -1,5 +1,5 @@
 import SEO from 'components/basecomponents/SEO';
-import { Trans, useTranslation } from 'next-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 export { getStaticProps } from 'utils/localization';
 import { SocialMedia } from 'components/basecomponents/SocialMedia';
 import { TextLink } from 'components/Typography';

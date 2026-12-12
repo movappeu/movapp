@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React, { MutableRefObject, useEffect, useRef } from 'react';
 import { Language } from 'utils/locales';
 import { StoryPhrase } from './Story/storyStore';

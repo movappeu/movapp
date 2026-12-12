@@ -1,5 +1,5 @@
 import { TranslationContainer } from 'components/basecomponents/TranslationsContainer';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState } from 'react';
 import { Phrase } from '../../utils/getDataUtils';
 

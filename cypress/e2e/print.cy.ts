@@ -55,9 +55,9 @@ describe(`Print pages (${country})`, () => {
   }
 });
 
-if (Cypress.env('checkPdfDownloads') === true) {
+if (Cypress.expose('checkPdfDownloads') === true || Cypress.expose('checkPdfDownloads') === 'true') {
   describe(`Published PDF downloads (${country})`, () => {
-    const pdfBaseUrl = Cypress.env('pdfBaseUrl') as string | undefined;
+    const pdfBaseUrl = Cypress.expose('pdfBaseUrl') as string | undefined;
     const filenames = ['ukAlphabet', `${country}Alphabet`, basics, 'Основні фрази', 'omalovanky', `${country}-omalovanky`];
     if (country !== 'pl') filenames.push(`cervena-karkulka-${country}`, 'cervena-karkulka-uk');
 

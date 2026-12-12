@@ -1,8 +1,10 @@
 import 'styles/globals.css';
 import 'styles/markdown.css';
 import type { AppProps } from 'next/app';
+import type { ScriptHTMLAttributes } from 'react';
 import { Layout } from 'components/sections/Layout/Layout';
-import { appWithTranslation, useTranslation } from 'next-i18next';
+import { appWithTranslation } from 'next-i18next/pages';
+import { useTranslation } from 'react-i18next';
 import '@fontsource/roboto/900.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/700-italic.css';
@@ -60,11 +62,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   };
 
   return (
-    // If you need to debug Plausible on localhost then add 'trackLocalhost' and 'enabled' attributes to PlausibleProvider:
-    // <PlausibleProvider ... trackLocalhost enabled>
-    // But never commit it into main branch!
-    // See docs https://www.npmjs.com/package/next-plausible for more
-    <PlausibleProvider domain={PLAUSIBLE_DOMAINS[country]}>
+    <PlausibleProvider
+      src="https://plausible.io/js/script.js"
+      scriptProps={{ 'data-domain': PLAUSIBLE_DOMAINS[country] } as ScriptHTMLAttributes<HTMLScriptElement> & { 'data-domain': string }}
+    >
       <Head>
         <meta name="apple-itunes-app" content="app-id=1617768476" />
         <link rel="alternate" hrefLang="x-default" href={alternate(country)} />
