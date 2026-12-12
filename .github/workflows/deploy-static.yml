@@ -1,8 +1,11 @@
 name: Deploy static site
 
+# Deploy static files from the calling repository. This workflow does not run a build.
 on:
   workflow_call:
     inputs:
+      # Movapp passes singpost/ for the country selector. Country repositories omit
+      # this input so the Pages URL determines which export to deploy.
       directory:
         type: string
         default: ""
@@ -16,6 +19,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # Allow only one active deployment per calling repository.
     concurrency:
       group: static-pages
       cancel-in-progress: false
@@ -23,11 +27,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Checkout uses the caller's commit, even when the shared workflow is pinned to a different commit.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v6
         id: pages
+      # Next.js embeds the base path in its asset URLs. A custom domain uses domain/
+      # at the site root. A URL such as movappeu.github.io/movapp-cz/ uses project/.
+      # Check the stylesheet prefix before uploading to catch a mismatched export.
       - name: Stage public files
         env:
           DIRECTORY: ${{ inputs.directory }}
@@ -44,6 +52,7 @@ jobs:
           test -s "$DIRECTORY/index.html"
           rsync -a --exclude='/.git' --exclude='/.github' --exclude='/*.md' \
             "$DIRECTORY/" "$RUNNER_TEMP/site/"
+      # Only the staged files go to Pages. The other export stays in the repository.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site

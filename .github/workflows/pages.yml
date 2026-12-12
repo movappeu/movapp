@@ -1,5 +1,7 @@
 name: Build and deploy Movapp to GitHub Pages
 
+# A push to main or a manual run from main starts two independent tasks.
+# Deploy the country selector here and build the sites for the country repositories.
 on:
   push:
     branches: [main]
@@ -13,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The selector is plain HTML. Publish singpost/ at the root of the Movapp Pages site.
   landing:
     uses: ./.github/workflows/deploy-static.yml
     with:
@@ -22,6 +25,7 @@ jobs:
       pages: write
       id-token: write
 
+  # Run one job per language pair. The Czech language code is cs and its repository suffix is cz.
   build:
     name: Build Movapp (${{ matrix.country }})
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -52,6 +56,9 @@ jobs:
       - run: npm ci
         env:
           CYPRESS_INSTALL_BINARY: 0
+      # Next.js sets asset and link paths at build time. Build once for the custom domain
+      # and once for the GitHub Pages repository path. Check the Ukrainian page and CSS
+      # prefix, then save each export before the next build replaces out/.
       - name: Build domain and project exports
         env:
           NEXT_PUBLIC_COUNTRY_VARIANT: ${{ matrix.country }}
@@ -75,6 +82,9 @@ jobs:
           path: ${{ runner.temp }}/exports
           include-hidden-files: true
           if-no-files-found: error
+      # The default token is scoped to this repository. MOVAPP_PUBLISH_TOKEN needs
+      # write access to the country repositories. Without it, the exports remain
+      # available as workflow artifacts and the country branches stay unchanged.
       - name: Check publishing credentials
         id: publish
         env:
@@ -93,6 +103,9 @@ jobs:
           ref: main
           token: ${{ secrets.MOVAPP_PUBLISH_TOKEN }}
           path: country
+      # Check both exports and the destination workflow before removing stale files.
+      # Keep the country README and workflow. A push to the country's main branch
+      # calls the pinned version of deploy-static.yml to select and deploy one export.
       - name: Publish country export
         if: steps.publish.outputs.enabled == 'true'
         run: |
