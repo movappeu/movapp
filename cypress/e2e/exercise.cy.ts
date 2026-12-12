@@ -63,7 +63,10 @@ describe('Test Movapp - Exercise page', () => {
           .click()
           .should('have.css', 'background-color', 'rgb(204, 204, 204)');
         cy.contains('main button', 'Pokračovat').should('not.be.visible');
-        cy.contains('main button', correct).click();
+        // The color can reach its final value before the feedback animation releases the choices.
+        cy.contains('main button', new RegExp(`^${correct}$`))
+          .should('be.enabled')
+          .click();
       });
 
     cy.contains('main button', 'Pokračovat').should('be.visible').click();

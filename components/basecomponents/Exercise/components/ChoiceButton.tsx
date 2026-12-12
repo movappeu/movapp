@@ -35,6 +35,7 @@ export const ChoiceButton = forwardRef(
       <Button
         ref={choiceRef}
         buttonStyle="choice"
+        disabled={buttonsInactive}
         icon
         onClick={async () => {
           if (buttonsInactive) return;
