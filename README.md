@@ -94,7 +94,7 @@ If an intentional change affects a screenshot, run `npm run test:visual -- --exp
 
 ### GitHub Pages
 
-Run **Build and deploy Movapp to GitHub Pages** from the default branch. Each run builds all three country variants at their domain roots and uploads the `movapp-cs`, `movapp-sk`, and `movapp-pl` artifacts.
+**Build and deploy Movapp to GitHub Pages** runs automatically when a merge or other push updates `main`. You can also run it manually from `main`. Each run builds all three country variants at their domain roots and uploads the `movapp-cs`, `movapp-sk`, and `movapp-pl` artifacts.
 
 Use a separate Pages repository for each country domain. Use the same source and workflow in each repository. Set the Pages source to **GitHub Actions**, configure the custom domain, and set the Actions repository variable `MOVAPP_PAGES_COUNTRY` to the corresponding value. [Set a GitHub Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
