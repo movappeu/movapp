@@ -1,3 +1,6 @@
+import '@fontsource/roboto-mono/cyrillic-400.css';
+import '@fontsource/roboto-mono/latin-ext-400.css';
+import '@fontsource/roboto-mono/latin-400.css';
 import type { JSX } from 'react';
 import { DetailedHTMLProps, Fragment, InputHTMLAttributes, LabelHTMLAttributes, useState } from 'react';
 import { Button } from 'components/basecomponents/Button';
@@ -228,7 +231,9 @@ const ExportTranslations = ({ triggerLabel, category, customName }: ExportTransl
 
         <h3 className="my-4">{t('export_translations.preview')}:</h3>
         <div className="bg-gray-100 border-1 border-gray-400 p-2">
-          <code className="whitespace-pre-wrap">{categories[0].slice(0, PREVIEW_PHRASES_COUNT)}</code>
+          <code className="whitespace-pre-wrap" style={{ fontFamily: '"Roboto Mono", monospace' }}>
+            {categories[0].slice(0, PREVIEW_PHRASES_COUNT)}
+          </code>
         </div>
 
         <div className="flex justify-evenly flex-wrap py-8">

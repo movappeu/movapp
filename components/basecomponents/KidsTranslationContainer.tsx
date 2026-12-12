@@ -42,14 +42,11 @@ const KidsTranslationsContainer = ({ phrase, imageUrl, id }: KidsTranslationCont
   };
 
   const cardClasses = [
-    'max-w-sm',
     'rounded-2xl',
     'overflow-hidden',
     'shadow-xl',
-    'm-5',
-    'md:m-8',
     'bg-[#f7e06a]',
-    renderFor === Platform.KIOSK ? 'w-[400px]' : 'w-72 max-h-[34rem]',
+    renderFor === Platform.KIOSK ? 'w-full max-w-[400px] justify-self-center' : 'm-5 md:m-8 w-72 max-h-[34rem]',
     isActive[currentLanguage] ? ACTIVE_STYLE[currentLanguage] : '',
     isActive[otherLanguage] ? ACTIVE_STYLE[otherLanguage] : '',
   ].join(' ');
