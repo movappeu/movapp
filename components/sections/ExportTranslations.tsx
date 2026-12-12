@@ -56,7 +56,7 @@ const TextInput = ({ ...props }: InputHTMLAttributes<HTMLInputElement>) => (
   <input
     type="text"
     maxLength={CUSTOM_SEPARATOR_MAX_LENGTH}
-    className="rounded-md md:rounded-lg w-24 max-w-full px-2 text-dark-700 border-1 border-primary-blue outline-hidden shadow-s"
+    className="rounded-md md:rounded-lg w-24 max-w-full px-2 bg-white text-dark-700 border-1 border-primary-blue outline-hidden shadow-s"
     {...props}
   />
 );

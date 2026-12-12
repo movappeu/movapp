@@ -98,6 +98,17 @@ describe(`Static hosting regression checks (${country})`, () => {
     cy.contains('main button', variant.category).should('be.visible');
   });
 
+  it('gives both custom export separator fields a white background', () => {
+    openBasicPhrases();
+    cy.contains('[role="region"] button', variant.messages.export_translations.export_phrases).click();
+    cy.get('[role="dialog"]').within(() => {
+      for (const id of ['trans_custom', 'phrase_custom']) {
+        cy.get(`#${id}`).check();
+        cy.get(`label[for="${id}"] input`).should('be.visible').and('have.css', 'background-color', 'rgb(255, 255, 255)');
+      }
+    });
+  });
+
   it('downloads bilingual text with the selected separator and transcriptions', () => {
     openBasicPhrases();
     cy.contains('[role="region"] button', variant.messages.export_translations.export_phrases).click();
