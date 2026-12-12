@@ -21,6 +21,7 @@ import { useLanguage } from 'utils/useLanguageHook';
 import { usePlausible } from 'next-plausible';
 import { handleDownloadPdfs } from 'utils/handleDownloadPdfs';
 import { useDictionarySearchTracking } from 'components/hooks/useDictionarySearchTracking';
+import { dictionaryPdfPath } from 'utils/pdfPaths';
 
 // Disable ssr for this component to avoid Reference Error: Blob is not defined
 const ExportTranslations = dynamic(() => import('../../components/sections/ExportTranslations'), {
@@ -131,7 +132,8 @@ const Dictionary = ({ dictionary }: InferGetStaticPropsType<typeof getStaticProp
             categories.map((category, index) => {
               const categoryName = getCategoryName(category, currentLanguage);
               const categoryPdfName = currentLanguage === 'uk' ? category.nameUk : category.nameMain;
-              const filePathDictionary = `/pdf/${categoryPdfName}.pdf`;
+              const pdfPath = dictionaryPdfPath(category.id, categoryPdfName, currentLanguage).split('/').map(encodeURIComponent).join('/');
+              const filePathDictionary = `/pdf/${pdfPath}`;
 
               return (
                 <div key={category.nameMain} id={getCategoryId(category, currentLanguage)}>
