@@ -46,7 +46,7 @@ const Home: NextPage = () => {
         <YoutubeLinkBanner />
       ) : (
         <div className="bg-center pt-20 pl-4 pr-4 bg-cover pb-[10rem]" style={{ backgroundImage: `url(${withBasePath('/icons/movapp-bg.svg')})` }}>
-          <h1 className="text-center max-w-3xl m-auto pt-12 pb-12 text-primary-blue text-3xl sm:text-4xl leading-snug">
+          <h1 className="text-center max-w-3xl m-auto pt-12 pb-12 text-primary-blue text-3xl sm:text-4xl leading-snug sm:leading-10">
             {t(`homepage.title.${getCountryVariant()}`)}
           </h1>
         </div>
