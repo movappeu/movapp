@@ -61,6 +61,22 @@ if (Cypress.expose('checkPdfDownloads') === true || Cypress.expose('checkPdfDown
     const filenames = ['ukAlphabet', `${country}Alphabet`, basics, 'Основні фрази', 'omalovanky', `${country}-omalovanky`];
     if (country !== 'pl') filenames.push(`cervena-karkulka-${country}`, 'cervena-karkulka-uk');
 
+    it('links to a generated PDF when a Ukrainian category title contains a colon', () => {
+      const path = '/pdf/dictionary/recW16IJFrODHpuBw-uk.pdf';
+      cy.visit(url('/uk/dictionary'));
+      cy.contains('main button', 'Шкільна програма: географія').click();
+      cy.get(`[role="region"] a[href$="${path}"]`)
+        .should('be.visible')
+        .then(($link) => {
+          expect($link.prop('href')).to.equal(url(path));
+          const downloadUrl = pdfBaseUrl ? `${pdfBaseUrl.replace(/\/$/, '')}${path}` : url(path);
+          cy.request({ url: downloadUrl, encoding: 'binary' }).should(({ headers, body }) => {
+            expect(headers['content-type']).to.include('application/pdf');
+            expect(body).to.match(/^%PDF-/);
+          });
+        });
+    });
+
     for (const filename of filenames) {
       it(`serves ${filename}.pdf as a PDF`, () => {
         const path = `/pdf/${encodeURIComponent(filename)}.pdf`;

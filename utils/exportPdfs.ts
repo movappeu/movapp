@@ -1,12 +1,13 @@
 /* eslint-disable no-console */
 import { loadEnvConfig } from '@next/env';
-import { readFile, mkdir, copyFile } from 'fs/promises';
-import { dirname, join } from 'path';
+import { readFile, mkdir, copyFile, readdir } from 'fs/promises';
+import { dirname, join, relative } from 'path';
 import puppeteer, { Page } from 'puppeteer';
 import stories from '../data/stories';
 import { startStaticServer } from '../scripts/serve-static.cjs';
 import type { DictionaryDataObject } from './getDataUtils';
 import { CountryVariant, Language, getCountryVariant } from './locales';
+import { dictionaryPdfPath, isArtifactPathSegment } from './pdfPaths';
 
 // The standalone build step uses the same environment files as Next.js.
 loadEnvConfig(process.cwd());
@@ -62,8 +63,8 @@ const getJobs = async () => {
   ];
   for (const { id, name } of dictionary.categories) {
     jobs.push(
-      { route: `/dictionary/pdf/${id}`, filename: `${name.main}.pdf`, language: country, footerTitle: name.main },
-      { route: `/uk/dictionary/pdf/${id}`, filename: `${name.source}.pdf`, language: 'uk', footerTitle: name.source }
+      { route: `/dictionary/pdf/${id}`, filename: dictionaryPdfPath(id, name.main, country), language: country, footerTitle: name.main },
+      { route: `/uk/dictionary/pdf/${id}`, filename: dictionaryPdfPath(id, name.source, 'uk'), language: 'uk', footerTitle: name.source }
     );
   }
   for (const { slug } of stories) {
@@ -76,7 +77,7 @@ const getJobs = async () => {
   // Some translated category names share one public filename, for example Smalltalk.
   const downloads = new Map<string, PdfJob>();
   for (const job of jobs) {
-    if (/[/\\]/.test(job.filename)) throw new Error(`Invalid PDF filename: ${job.filename}`);
+    if (!job.filename.split('/').every(isArtifactPathSegment)) throw new Error(`Invalid PDF path: ${job.filename}`);
     if (!downloads.has(job.filename) || job.language === country) downloads.set(job.filename, job);
   }
   return [...downloads.values()];
@@ -90,8 +91,10 @@ const exportPdf = async (page: Page, site: string, job: PdfJob, date: string) =>
   await page.addStyleTag({ content: 'html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }' });
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
+  const path = join(pdfDirectory, job.filename);
+  await mkdir(dirname(path), { recursive: true });
   await page.pdf({
-    path: join(pdfDirectory, job.filename),
+    path,
     format: 'A4',
     scale: 0.8,
     margin: { top: '10mm', left: '10mm', right: '10mm', bottom: '20mm' },
@@ -168,6 +171,12 @@ const main = async () => {
   }
 
   await addBinaryAliases();
+
+  const entries = await readdir(output, { recursive: true, withFileTypes: true });
+  const invalidPaths = entries
+    .filter((entry) => !isArtifactPathSegment(entry.name))
+    .map((entry) => relative(output, join(entry.parentPath, entry.name)));
+  if (invalidPaths.length) throw new Error(`Invalid paths in the static site artifact: ${JSON.stringify(invalidPaths)}`);
 };
 
 main().catch((error: unknown) => {
