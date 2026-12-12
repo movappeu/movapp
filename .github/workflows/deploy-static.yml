@@ -5,7 +5,7 @@ on:
     inputs:
       directory:
         type: string
-        default: .
+        default: ""
 
 permissions:
   contents: read
@@ -26,10 +26,21 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/configure-pages@v6
+        id: pages
       - name: Stage public files
         env:
           DIRECTORY: ${{ inputs.directory }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
+          if [[ -z "$DIRECTORY" ]]; then
+            case "$BASE_PATH" in
+              "") DIRECTORY=domain ;;
+              "/${GITHUB_REPOSITORY#*/}") DIRECTORY=project ;;
+              *) echo "::error::Unsupported Pages base path $BASE_PATH"; exit 1 ;;
+            esac
+            grep -Fq "href=\"$BASE_PATH/_next/static/css/" "$DIRECTORY/index.html"
+          fi
           test -s "$DIRECTORY/index.html"
           rsync -a --exclude='/.git' --exclude='/.github' --exclude='/*.md' \
             "$DIRECTORY/" "$RUNNER_TEMP/site/"
