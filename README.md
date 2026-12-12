@@ -107,7 +107,7 @@ A push to `main` in `movapp` deploys the selector and builds the three country s
 
 To enable automatic country updates, set the Actions secret `MOVAPP_PUBLISH_TOKEN` in `movapp`. Use a fine-grained GitHub token with **Contents** read and write access to the three country repositories. Without the secret, the workflow reports a warning and leaves the country branches unchanged.
 
-Each country repository must have a `main` branch with `.github/workflows/pages.yml` that calls `movappeu/movapp/.github/workflows/deploy-static.yml@main`. The publisher replaces the site files at the branch root and preserves `.github/`. Make content changes in `movapp`. A country push deploys the committed export without a build. To deploy it again, run **Deploy country site** from `main` in that repository.
+Each country repository must have a `main` branch with `.github/workflows/pages.yml` that calls `movappeu/movapp/.github/workflows/deploy-static.yml` at a pinned commit. When you change the shared deployment steps, update the commit in all three callers. The publisher replaces the site files at the branch root and preserves `.github/`. Make content changes in `movapp`. A country push deploys the committed export without a build. To deploy it again, run **Deploy country site** from `main` in that repository.
 
 `vercel.json` disables automatic Vercel deployments from Git. GitHub Actions publishes the static site to GitHub Pages.
 
