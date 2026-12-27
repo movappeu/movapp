@@ -71,6 +71,11 @@ describe('Test Movapp - Exercise page', () => {
 
     cy.contains('main button', 'Pokračovat').should('be.visible').click();
     cy.contains('main h4', 'Gratulujeme!').should('be.visible');
+    cy.get('main a[href*="template=feedback.yml"]').should(($link) => {
+      const params = new URL($link.attr('href')!).searchParams;
+      expect(params.get('language')).to.equal('cs');
+      expect(params.get('page')).to.match(/\/exercise\/?$/);
+    });
     cy.contains('main button', 'Spustit znovu').click();
     cy.contains('main div', /^1\/1$/).should('be.visible');
   });

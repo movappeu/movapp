@@ -10,7 +10,7 @@ export const screenshot = (name: string) => {
   let screenshotPath: string;
   cy.document().then((document) => document.fonts.ready);
   cy.get('body').then(($body) => {
-    if ($body.find('footer').length) cy.get('footer button', { timeout: 15000 }).should('be.visible');
+    if ($body.find('footer').length) cy.get('footer a[href*="template=feedback.yml"]', { timeout: 15000 }).should('be.visible');
   });
   cy.get<HTMLBodyElement>('body', { timeout: 15000 })
     .should(($body) => {

@@ -7,11 +7,11 @@ for (const [prefix, copy] of [
   ['/uk', uk],
 ] as const) {
   describe(`Information pages (${prefix ? 'uk' : country})`, () => {
-    it('provides contact details, social links and a way to join the community', () => {
+    it('provides contact details, social links and a feedback link', () => {
       cy.visit(url(`${prefix}/contacts`));
       cy.contains('main h1', copy.contacts_page.title).should('be.visible');
       cy.get(`main a[href="mailto:${copy.contacts_page.email_contact_link}"]`).should('be.visible');
-      cy.get('main a[href="https://cesko.digital/join"]').should('be.visible');
+      cy.get('footer a[href^="https://github.com/movappeu/movapp/issues/new"]').should('be.visible');
       cy.get('main a[href*="facebook.com/movappcz"]').should('be.visible');
     });
 

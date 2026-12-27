@@ -62,9 +62,8 @@ describe('Test Movapp - Home page', () => {
     cy.contains('Stojíme za Ukrajinou').should('have.attr', 'href').and('include', 'stojimezaukrajinou');
     cy.contains('Česko.Digital').should('have.attr', 'href').and('include', 'cesko.digital');
 
-    cy.contains('footer button', 'Našli jste chybu nebo máte návrh na zlepšení?')
-      .invoke('text')
-      .should('equal', 'Našli jste chybu nebo máte návrh na zlepšení?');
+    cy.get('footer a[href*="template=feedback.yml"]').should('be.visible');
+    cy.get('footer a[href="mailto:pryvit@movapp.cz"]').should('be.visible');
 
     cy.contains('GitHub').should('have.attr', 'href').and('include', 'github');
     cy.contains('CC BY-NC 4.0 Mezinárodní').should('have.attr', 'href').and('include', 'creativecommons');

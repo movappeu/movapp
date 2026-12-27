@@ -1,43 +1,41 @@
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
 import { useLanguage } from 'utils/useLanguageHook';
-import { Modal } from './Modal';
-import Spinner from './Spinner/Spinner';
 
 const Feedback = () => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
-  const [modalOpen, setModalOpen] = useState(false);
-  const [pageUrl, setPageUrl] = useState('');
+  const { asPath } = useRouter();
+  const [page, setPage] = useState('');
 
-  if (currentLanguage === 'pl') {
-    return null;
-  }
+  useEffect(() => {
+    const { origin, pathname } = window.location;
+    setPage(origin + pathname);
+  }, [asPath]);
 
-  const iframeSrc = `https://airtable.com/embed/${t('footer.feedback_form_id')}?prefill_url=${encodeURIComponent(
-    pageUrl
-  )}&hide_url=true&prefill_language=${currentLanguage}&hide_language=true`;
-
-  const openFeedback = () => {
-    setPageUrl(window.location.href);
-    setModalOpen(true);
-  };
+  const params = new URLSearchParams({ template: 'feedback.yml', language: currentLanguage, page });
+  const email = t('contacts_page.email_contact_link');
 
   return (
-    <>
-      <div className="text-center">
-        <button onClick={openFeedback} className="border-2 border-black p-1 hover:border-primary-red mt-6">
-          {t('footer.feedback')}
-        </button>
-      </div>
-      <Modal closeModal={() => setModalOpen(false)} isOpen={modalOpen} unmount>
-        <div className="absolute flex justify-center items-center w-full h-full -z-50 top-0 left-0">
-          {/* style is on the spinner for iOS safari compatibility */}
-          <Spinner style={{ zIndex: -50 }} />
-        </div>
-        <iframe className="airtable-embed" src={iframeSrc} frameBorder="0" width="100%" height="533" />
-      </Modal>
-    </>
+    <div className="text-center mt-6 text-sm">
+      <p>{t('footer.feedback')}</p>
+      <a
+        className="inline-block border-2 border-current px-4 py-2 my-3 font-bold hover:underline"
+        href={`https://github.com/movappeu/movapp/issues/new?${params}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('footer.report')} ↗
+      </a>
+      <p>
+        {t('footer.notice')}{' '}
+        <a className="underline" href={`mailto:${email}`}>
+          {email}
+        </a>
+        .
+      </p>
+    </div>
   );
 };
 
