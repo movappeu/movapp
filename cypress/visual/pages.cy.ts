@@ -8,7 +8,7 @@ describe('Czech visual baselines', () => {
     { path: '/', name: 'home-desktop', selector: 'h1', text: 'Naučte se základy' },
     { path: '/alphabet', name: 'alphabet', selector: 'button', text: cs.alphabet_page.uk.name },
     { path: '/kids', name: 'kids-vocabulary', selector: 'p', text: 'panenka' },
-    { path: '/about', name: 'about', selector: 'h1', text: 'pryvit@movapp.cz' },
+    { path: '/about', name: 'about', selector: 'h1', text: cs.about_page.title },
     { path: '/contacts', name: 'contacts', selector: 'h1', text: cs.contacts_page.title },
     { path: '/apps', name: 'apps', selector: 'h1', text: cs.apps.download_app },
     { path: '/privacy-policy', name: 'privacy-policy', selector: 'h1', text: 'Movapp privacy policy' },

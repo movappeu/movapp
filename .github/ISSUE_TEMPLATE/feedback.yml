@@ -1,0 +1,59 @@
+name: Movapp feedback
+description: Report a problem with an app or learning material, or suggest an improvement.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in Czech, Ukrainian, Slovak, Polish or English.
+        **Reports are public.** Remove personal details from text, links and screenshots.
+        For private feedback or security issues, email [pryvit@movapp.cz](mailto:pryvit@movapp.cz).
+  - type: dropdown
+    id: category
+    attributes:
+      label: What would you like to report?
+      options:
+        - Incorrect translation
+        - Pronunciation or audio problem
+        - Missing or incorrect content
+        - Technical problem
+        - Suggestion for improvement
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did you notice it?
+      options:
+        - Website
+        - Android
+        - iPhone or iPad
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language version
+      placeholder: Czech, Ukrainian, Slovak, Polish or another language
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or affected phrase
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the problem or suggestion
+      description: What happened? What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: For a translation error, include the correct wording if you know it.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Attach a screenshot if it helps explain the problem.

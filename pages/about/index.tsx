@@ -1,3 +1,4 @@
+import Feedback from 'components/basecomponents/Feedback';
 import type { JSX } from 'react';
 import { withBasePath } from 'utils/sitePaths';
 import { useTranslation, Trans } from 'react-i18next';
@@ -205,9 +206,15 @@ const About: NextPage<{ teams: TeamSection[] }> = ({ teams }) => {
       <SEO title={t('seo.about_page_title')} description={t('seo.about_page_description')} />
       <div className="max-w-7xl m-auto pb-6 font-normal">
         <div className="max-w-[780px] text-center mx-auto md:py-[124px] py-20 px-4 ">
-          <h1 className="text-primary-blue whitespace-pre-line ">
-            <Trans className="block my-2">{t('about_page.title')}</Trans>
-          </h1>
+          <h1 className="text-primary-blue">{t('about_page.title')}</h1>
+          <p className="mt-6">{t('about_page.history')}</p>
+          <p className="mt-4">
+            <Trans
+              i18nKey="about_page.maintenance"
+              components={[<TextLink href="https://redtag.studio/" key="maintenance" />, <TextLink href="https://email.cz/" key="email" />]}
+            />
+          </p>
+          <p className="mt-4">{t('about_page.thanks')}</p>
         </div>
 
         <section className=" px-4 md:text-sm">
@@ -342,20 +349,7 @@ const About: NextPage<{ teams: TeamSection[] }> = ({ teams }) => {
             <div>
               <div className="mb-12">
                 <H2>{t('about_page.support_us_title')}</H2>
-                <Trans
-                  i18nKey={'about_page.support_us_description'}
-                  components={[
-                    <TextLink
-                      href={'https://drive.google.com/drive/folders/1milRfoG2fPsod7moVKeCPM9ikm00kXup'}
-                      target="_blank"
-                      key="plakatky"
-                    />,
-                    <TextLink href={'/contacts'} key="kontakt" />,
-                    <TextLink href={'https://cesko.digital/projects/movapp'} target="_blank" key="ceskodigital" />,
-                    <TextLink href={'/contacts'} key="ceskodigital" />,
-                    <TextLink href={'https://cesko.digital/join/form'} target="_blank" key="ceskodigital" />,
-                  ]}
-                />
+                <Feedback />
               </div>
             </div>
           </div>

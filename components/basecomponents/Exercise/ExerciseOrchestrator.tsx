@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useExerciseStore, ExerciseStoreStatus, ExerciseStatus } from './exerciseStore';
 import { AppContainer } from './components/AppContainer';
-import dynamic from 'next/dynamic';
+import Feedback from '../Feedback';
 import { useTranslation } from 'react-i18next';
 import { ActionButton } from './components/ActionButton';
 import Spinner from '../Spinner/Spinner';
@@ -11,10 +11,6 @@ import { ExerciseDebugInfo } from './components/ExerciseDebugInfo';
 import { ExerciseComponentLoader } from './components/ExerciseComponentLoader';
 import { useLanguage } from 'utils/useLanguageHook';
 import { useTracking } from './utils/useTracking';
-
-const Feedback = dynamic(() => import('./components/Feedback'), {
-  ssr: false,
-});
 
 const Loading = () => (
   <AppContainer>

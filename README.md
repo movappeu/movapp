@@ -2,40 +2,52 @@
 
 ## Čeština
 
-**Tým Movappu po dvou letech končí svou činnost a loučí se s vámi. Aplikace bude i nadále fungovat. Pokud byste chtěli projekt adoptovat a navázat na jeho vývoj, kontaktujte Česko.Digital na pryvit@movapp.cz**
-
-Cílem [Movapp.cz](https://www.movapp.cz/) je usnadnit dorozumění mezi Čechy a Ukrajinci. _Mова_ [mova] znamená ukrajinsky _jazyk_. Movapp je aplikace pro trénink jazyků. Projekt vzniká v komunitě expertních dobrovolníků [Česko.Digital](https://cesko.digital/). Kontakt: pryvit@movapp.cz.
+Cílem [Movapp.cz](https://www.movapp.cz/) je usnadnit dorozumění mezi Čechy a Ukrajinci. _Mова_ [mova] znamená ukrajinsky _jazyk_. Movapp je aplikace pro trénink jazyků.
 
 Zdrojový kód je pod MIT licencí. Texty, obrázky a audiosoubory jsou pod licencí [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.cs).
 
-Chcete-li nám pomáhat na dalším rozvoji projektu, vyplňte formulář na [cesko.digital/join](https://cesko.digital/join) a přidejte se do Slacku. Najdete nás v kanálu _ua-movapp_ (komunikujeme česky, slovensky, anglicky a trochu také ukrajinsky).
+### Historie a údržba projektu
+
+Movapp vytvořili na jaře 2022 dobrovolníci z [Česko.Digital](https://cesko.digital/) v reakci na ruskou invazi na Ukrajinu. Nezisková organizace Česko.Digital projekt podporovala až do ukončení své činnosti na konci roku 2026. Repozitáře se přesunuly pod organizaci Movapp na GitHubu.
+
+Movapp je v režimu údržby. O údržbu projektu a platby za domény se stará [RedTag.studio](https://redtag.studio/). Weby běží na [GitHub Pages](https://pages.github.com/). E-mailové služby zdarma poskytuje [Email.cz](https://email.cz/).
+
+[O projektu](https://github.com/movappeu) · [Nahlásit problém na GitHubu](https://github.com/movappeu/movapp/issues/new?template=feedback.yml) · [pryvit@movapp.cz](mailto:pryvit@movapp.cz)
 
 ## Українська
 
-**Після двох років команда Movapp припиняє діяльність і прощається з вами. Додаток продовжуватиме працювати. Якщо ви хочете перейняти проект і продовжити його розвиток, будь ласка, контактуйте Česko.Digital на pryvit@movapp.cz**
-
-Мета [Movapp.cz](https://www.movapp.cz/) – полегшити спілкування між чехами та українцями. Movapp — це програма для мовного навчання. Проект створений у спільноті експертів-волонтерів [Česko.Digital](https://cesko.digital/). Контакти: pryvit@movapp.cz.
+Мета [Movapp.cz](https://www.movapp.cz/) – полегшити спілкування між чехами та українцями. Movapp — це програма для мовного навчання.
 
 Вихідний код знаходиться під ліцензією MIT. Тексти, зображення та аудіофайли ліцензовані відповідно до [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.uk).
 
-Якщо ви хочете стати членом команди волонтерів і допомогти нам розвивати проєкт, заповніть форму на [cesko.digital/join](https://cesko.digital/join) та приєднайтеся до нашого Slack. Ви можете знайти нас на каналі _ua-movapp_ (спілкуємося чеською, словацькою, англійською а також трохи українською).
+### Історія та підтримка проєкту
+
+Навесні 2022 року волонтери [Česko.Digital](https://cesko.digital/) створили Movapp у відповідь на повномасштабне вторгнення Росії в Україну. Неприбуткова організація Česko.Digital підтримувала проєкт до припинення своєї діяльності наприкінці 2026 року. Репозиторії передали організації Movapp на GitHub.
+
+Movapp працює в режимі технічної підтримки. [RedTag.studio](https://redtag.studio/) підтримує проєкт і оплачує домени. Сайти розміщені на [GitHub Pages](https://pages.github.com/). [Email.cz](https://email.cz/) безкоштовно надає послуги електронної пошти.
+
+[Про проєкт](https://github.com/movappeu) · [Повідомити про проблему на GitHub](https://github.com/movappeu/movapp/issues/new?template=feedback.yml) · [pryvit@movapp.cz](mailto:pryvit@movapp.cz)
 
 ## English
 
-**After two years we are saying goodbye and ending all our activities. The application will however continue to function. If you would like to adopt the project and continue its development, please contact Česko.Digital at pryvit@movapp.cz.**
-
-The goal of [Movapp.cz](https://www.movapp.cz/) is to make communication between Czechs and Ukrainians easier. _Mова_ [mohva] means _language_ in Ukrainian. Movapp is an application for language training. The project is developed by [Česko.Digital](https://cesko.digital/) - the community of volunteering experts. Contact: pryvit@movapp.cz.
+The goal of [Movapp.cz](https://www.movapp.cz/) is to make communication between Czechs and Ukrainians easier. _Mова_ [mohva] means _language_ in Ukrainian. Movapp is an application for language training.
 
 Source code is available under the MIT license. Text, pictures and audiofiles are available under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license.
 
-If you want to help us, fill in the form at [cesko.digital/join](https://cesko.digital/join) and join Slack. You can find us in the _ua-movapp_ channel (we speak Czech, Slovak, English, and a little bit Ukrainian).
+### Project history and maintenance
+
+Volunteers from [Česko.Digital](https://cesko.digital/) created Movapp in spring 2022 in response to Russia’s invasion of Ukraine. Česko.Digital supported the project until the nonprofit’s closure at the end of 2026. The repositories moved to the Movapp GitHub organization.
+
+Movapp is in maintenance mode. [RedTag.studio](https://redtag.studio/) maintains the project and pays for the domains. [GitHub Pages](https://pages.github.com/) hosts the websites. [Email.cz](https://email.cz/) provides free email hosting.
+
+[Project overview](https://github.com/movappeu) · [Send feedback](https://github.com/movappeu/movapp/issues/new?template=feedback.yml) · [pryvit@movapp.cz](mailto:pryvit@movapp.cz)
 
 ## Development
 
 The web uses [Next.js](https://nextjs.org/) to build static HTML for GitHub Pages. To run it locally:
 
 ```bash
-git clone https://github.com/cesko-digital/movapp.git
+git clone https://github.com/movappeu/movapp.git
 cd movapp
 nvm install
 npm install --global npm@12.2.3
@@ -115,8 +127,6 @@ Each country repository must have a `main` branch with `.github/workflows/pages.
 
 GitHub Pages serves a single `404.html` with HTTP 404. The page selects Ukrainian in the browser for missing URLs under `/uk`. Existing aliases such as `/ua/dictionary` and `/raketa` use static redirect pages. Visitors select the site language through the URL or the language switch.
 
-If you have questions, [write to us on Slack](https://cesko-digital.slack.com/archives/C036GLKL7ME) or create an issue
-
 ### Development Guidelines
 
 - TypeScript everywhere (as much as posisble) Avoid the use of `any`, `as` typecasting, `ts-ignore`.
@@ -143,7 +153,7 @@ If you have questions, [write to us on Slack](https://cesko-digital.slack.com/ar
 - **Data management**:
 
   - We use [Airtable](https://airtable.com/appLciQqZNGDR3J6W?) for managing the site content (phrases, categories).
-  - The data is pulled into the [movapp-data](https://github.com/cesko-digital/movapp-data) repository, enriched with sounds generated using Azure text-to-speech API and hosted on a CDN at [data.movapp.eu](data.movapp.eu)
+  - The data is pulled into the [movapp-data](https://github.com/movappeu/movapp-data) repository, enriched with sounds generated using Azure text-to-speech API and hosted on a CDN at [data.movapp.eu](data.movapp.eu)
   - This website, as well as mobile apps pull the data from the CDN.
 
 - **Generating PDFs**: Print templates are under `pages/**/pdf/`. The `utils/exportPdfs.ts` script renders the exported templates with Chromium and writes the downloads to `out/pdf/`. Use [break-inside](https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside) to control page breaks in print templates.
@@ -154,6 +164,6 @@ If you have questions, [write to us on Slack](https://cesko-digital.slack.com/ar
 
 ## Other repositories
 
-- [Movapp data repository](https://github.com/cesko-digital/movapp-data)
-- [Movapp for iOS](https://github.com/cesko-digital/movapp-apple)
-- [Movapp for Android](https://github.com/cesko-digital/movapp-android)
+- [Movapp data repository](https://github.com/movappeu/movapp-data)
+- [Movapp for iOS](https://github.com/movappeu/movapp-apple)
+- [Movapp for Android](https://github.com/movappeu/movapp-android)

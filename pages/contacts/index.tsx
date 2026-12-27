@@ -2,7 +2,6 @@ import SEO from 'components/basecomponents/SEO';
 import { Trans, useTranslation } from 'react-i18next';
 export { getStaticProps } from 'utils/localization';
 import { SocialMedia } from 'components/basecomponents/SocialMedia';
-import { TextLink } from 'components/Typography';
 
 const Contacts = () => {
   const { t } = useTranslation();
@@ -25,21 +24,6 @@ const Contacts = () => {
         <div className="mb-1 sm:mb-4">
           <SocialMedia />
         </div>
-        <Trans
-          i18nKey={'contacts_page.community_description'}
-          t={t}
-          components={[<TextLink href="https://cesko.digital/" target="_blank" key="cesko.digital" />]}
-        ></Trans>
-        <h2 className={`${heading_style}`}>
-          <Trans>{t('contacts_page.join_title')}</Trans>
-        </h2>
-        <p>
-          <Trans
-            i18nKey={'contacts_page.join_description'}
-            t={t}
-            components={[<TextLink href="https://cesko.digital/join" target="_blank" key="cesko.digital/join" />]}
-          ></Trans>
-        </p>
       </div>
     </>
   );

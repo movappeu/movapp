@@ -13,11 +13,12 @@
     "alphabet_link_name": "Abeceda"
   },
   "footer": {
-    "join_development": "Pridaj sa k vývoju na",
     "licence_intro": "Obsah tohoto webu je prístupný pod licenciou",
     "licence": "CC BY-NC 4.0 Medzinárodná",
     "feedback": "Našli ste chybu alebo máte návrh na zlepšenie?",
-    "feedback_form_id": "shri0u388jKGhaRlz"
+    "credit": "Movapp vytvorili dobrovoľníci z Česko.Digital. O prevádzku sa stará RedTag.studio.",
+    "report": "Nahlásiť problém na GitHube",
+    "notice": "Hlásenia sú verejné a vyžadujú účet na GitHube. Môžete nám tiež napísať na"
   },
   "homepage": {
     "title": {
@@ -84,7 +85,7 @@
     "otherStories_btn_title": "Zobraziť všetky"
   },
   "about_page": {
-    "title": "<strong>Team Movappu po dvoch rokoch končí svoju činnosť a lúči sa s vami.</strong><br>Aplikácia bude fungovať i naďalej. Ak by ste chceli projekt adoptovať a nadviazať na jeho vývoj, kontaktujte Česko.Digital na pryvit@movapp.cz",
+    "title": "Movapp je tu pre vás aj naďalej",
     "movapp_goal_title": "Cieľ Movapp",
     "movapp_goal_description": {
       "sk": "Cieľom Movapp je uľahčiť dorozumenie medzi Slovákmi a Ukrajincami. V prvej fáze bol publikovaný prehľad základných slovensko-ukrajinských fráz. V ďalších fázach budeme vytvárať nástroje na ich precvičovanie a chceme sa stať rázcestníkom pre ďalšie nástroje a materiály, ktoré pomôžu s učením ukrajinčiny a slovenčiny."
@@ -113,9 +114,11 @@
     "how_to_find_us_title": "Ako nás nájdete",
     "how_to_find_us_description": "Môžete nás vyhľadať pomocou výrazov: <i>\"movapp\"</i>, <i>\"movaap\"</i> alebo <i>\"mova app\"</i>. Keď o nás budete písať, používajte názov Movapp.",
     "support_us_title": "Podporte nás",
-    "support_us_description": "- Povedzte o nás Ukrajincom vo svojom okolí (v práci, v škole alebo rodinám, ktoré žijú vo vašom dome) - môžete im vytlačiť a dať tieto <0>plagáty.</0> <br/> - Sledujte nás na sociálnych sieťach, pozrite si našu stránku <1>kontakty</1>, a pomozte nám šířiť informácie. <br/> - Ak máte viac času (2 alebo viac hodín týždenne), môžete sa k nám pridať. Pozrite sa, aké <2>dobrovoľnícke pozície</2> hľadáme. Môžete nás kontaktovať <3>emailom</3> alebo cez <4>Slack Česko.Digital.</4>",
     "how_we_prepared_content_title": "Ako pripravujeme učebný jazykový obsah?",
-    "how_we_prepared_content_description": "Obsah Movappu je tvorený mnohými dobrovoľníkmi, medzi ktorými sú aj jazykoví profesionáli. Pri tvorbe textov je niekedy využitá aj AI (umelá inteligencia, napr. <0>ChatGPT</0>), texty sú ale vždy kontrolované rodenými hovoriacimi. Audio nahrávky sú generované pomocou <1>Azure Cognitive Services</1> a následne kontrolované rodenými hovoriacimi. Tam, kde počítačová syntéza vykazuje nedostatky, sa ich snažíme vyriešiť. V niektorých prípadoch je to komplikované a niekedy dokonca nemožné. Slabšia podpora ukrajinčiny v Azure Cognitive Services spôsobuje občasný chybný prízvuk a výslovnosť ukrajinskej spoluhlásky <i>\"g\"</i> ako <i>\"h\"</i>. O tomto probléme vieme a hľadáme riešenie. Ak sa aj napriek tomu stane, že narazíte na chybu (alebo máte podozrenie, že ste chybu objavili), kontaktujte nás prostredníctvom nášho formulára „Našli ste chybu alebo máte návrh na zlepšenie?“ dole na našich stránkach. Aj vy tak môžete prispieť k zlepšeniu Movappu. Ďakujeme!"
+    "how_we_prepared_content_description": "Obsah Movappu je tvorený mnohými dobrovoľníkmi, medzi ktorými sú aj jazykoví profesionáli. Pri tvorbe textov je niekedy využitá aj AI (umelá inteligencia, napr. <0>ChatGPT</0>), texty sú ale vždy kontrolované rodenými hovoriacimi. Audio nahrávky sú generované pomocou <1>Azure Cognitive Services</1> a následne kontrolované rodenými hovoriacimi. Tam, kde počítačová syntéza vykazuje nedostatky, sa ich snažíme vyriešiť. V niektorých prípadoch je to komplikované a niekedy dokonca nemožné. Slabšia podpora ukrajinčiny v Azure Cognitive Services spôsobuje občasný chybný prízvuk a výslovnosť ukrajinskej spoluhlásky <i>\"g\"</i> ako <i>\"h\"</i>. O tomto probléme vieme a hľadáme riešenie. Ak sa aj napriek tomu stane, že narazíte na chybu (alebo máte podozrenie, že ste chybu objavili), kontaktujte nás prostredníctvom nášho formulára „Našli ste chybu alebo máte návrh na zlepšenie?“ dole na našich stránkach. Aj vy tak môžete prispieť k zlepšeniu Movappu. Ďakujeme!",
+    "history": "Movapp vytvorili na jar 2022 dobrovoľníci z Česko.Digital v reakcii na ruskú inváziu na Ukrajinu. Nezisková organizácia Česko.Digital podporovala projekt až do ukončenia svojej činnosti na konci roka 2026. Repozitáre prevzala organizácia Movapp na GitHube.",
+    "maintenance": "Movapp je v režime údržby. <0>RedTag.studio</0> zabezpečuje údržbu projektu a platí za domény. Weby fungujú na GitHub Pages. E-mailové služby bezplatne poskytuje <1>Email.cz</1>.",
+    "thanks": "Ďakujeme všetkým, ktorí sa podieľali na vzniku Movappu."
   },
 
   "feedbacks-section": {
@@ -133,10 +136,7 @@
     "email_contact_link": "pryvit@movapp.cz",
     "social_media": {
       "social_media_title": "Nájdete nás aj na sociálnych sieťach:"
-    },
-    "community_description": "Projekt Movapp vzniká v komunite expertných dobrovoľníkov <0>Česko.Digital.</0>",
-    "join_title": "Pridajte sa",
-    "join_description": "Ak sa chcete stať členom tímu dobrovoľníkov a pomáhať nám pri ďalšom rozvoji projektu, vyplňte formulár na <0>cesko.digital/join</0> a pridajte sa do Slacku. Nájdete nás v kanáli <strong>ua-movapp</strong> (komunikujeme po česky, slovensky, anglicky a trochu aj po ukrajinsky)."
+    }
   },
   "alphabet_page": {
     "sk": {
@@ -163,7 +163,7 @@
       "sk": "Základné slovensko-ukrajinské slovíčka a frázy rozdelené podľa životných situácií. Vytvárané s láskou."
     },
     "contacts_page_title": "Kontakty | sk.movapp.eu",
-    "contacts_page_description": "Chcete sa stať členom tímu a pomáhať pri ďalšom rozvoji projektu?",
+    "contacts_page_description": "Našli ste chybu alebo máte návrh na zlepšenie? pryvit@movapp.cz",
     "about_page_title": "O nás | sk.movapp.eu",
     "about_page_description": "Projekt vznikol v rámci iniciatívy Stojíme za Ukrajinou v komunite expertných dobrovoľníkov Česko.Digital.",
     "alphabet_page_title": {
@@ -218,8 +218,6 @@
     "home": "Domov",
     "exercise_audio_idenfification_hint": "Prehrajte zvuk a označte, čo znamená",
     "exercise_text_idenfification_hint": "Označte, čo znamená",
-    "write_us": "Napíšte nám",
-    "feedback": "Cvičenia postupne rozširujeme, dajte nám vedieť, ak ste objavili chybu, alebo máte nápad na zlepšenie.",
     "size_setup": "Nastavte si dĺžku cvičenia",
     "restart": "Spustiť znova",
     "change_settings": "Zmeniť nastavenie"
