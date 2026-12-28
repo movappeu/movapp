@@ -95,7 +95,7 @@ NEXT_PUBLIC_COUNTRY_VARIANT=sk CYPRESS_BASE_URL=http://127.0.0.1:3000/movapp \
   --spec 'cypress/e2e/{about,information,kiosk,learning-media,migration,print,signpost}.cy.ts'
 ```
 
-For the Czech export at the root, run all end-to-end specs and the visual comparisons. CI uses Chrome for Testing on Ubuntu 26.04 ARM64 for visual comparisons. Use the same environment to update the baselines. They cover page layouts, mobile navigation, print layouts, and learning activities.
+For the Czech export at the root, run all end-to-end specs and the visual comparisons. CI uses Chrome for Testing on Ubuntu 26.04 ARM64 for visual comparisons. Use the same environment to update the baselines. Install `fonts-noto-color-emoji` so Chrome renders the heart and Ukrainian flag on the country signpost. They cover page layouts, mobile navigation, print layouts, and learning activities.
 
 ```bash
 npm run test:e2e -- --expose checkPdfDownloads=true
