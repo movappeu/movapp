@@ -103,7 +103,9 @@ Select **GitHub Actions** as the Pages source in each repository. Set the [custo
 | `movapp-sk` | `sk.movapp.eu` | Slovak (`sk`) |
 | `movapp-pl` | `pl.movapp.eu` | Polish (`pl`) |
 
-A push to `main` in `movapp` deploys the selector and builds the three country sites. Each country artifact contains two exports. `domain/` uses the custom domain root. `project/` uses the GitHub Pages repository path, such as `/movapp-cz`. Next.js embeds this path in the browser scripts at build time. The shared workflow selects the export from the Pages base path. After a custom domain change, run **Deploy country site** again to apply the new path. You can also run **Build and deploy Movapp to GitHub Pages** manually from `main`.
+A push to `main` in `movapp` deploys the selector and builds the three country sites. Each country artifact contains two exports. `domain/` uses the custom domain root. `project/` uses the GitHub Pages repository path, such as `/movapp-cz`. Next.js embeds this path in the browser scripts at build time.
+
+Set `directory: domain` in the deployment workflows for `movapp-cz`, `movapp-pl`, and `movapp-sk`. Each custom domain serves the local language at `/` and Ukrainian at `/uk/`. Both use assets under `/_next/`. Without a directory input, the shared workflow selects the export from the Pages base path. After a custom domain change, check the directory input and run **Deploy country site** again. You can also run **Build and deploy Movapp to GitHub Pages** manually from `main`.
 
 To enable automatic country updates, set the Actions secret `MOVAPP_PUBLISH_TOKEN` in `movapp`. Use a fine-grained GitHub token with **Contents** read and write access to the three country repositories. Without the secret, the workflow reports a warning and leaves the country branches unchanged.
 
