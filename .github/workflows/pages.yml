@@ -57,8 +57,8 @@ jobs:
         env:
           CYPRESS_INSTALL_BINARY: 0
       # Next.js sets asset and link paths at build time. Build once for the custom domain
-      # and once for the GitHub Pages repository path. Check the Ukrainian page and CSS
-      # prefix, then save each export before the next build replaces out/.
+      # and once for the GitHub Pages repository path. Check CSS and JavaScript paths
+      # on both home pages before the next build replaces out/.
       - name: Build domain and project exports
         env:
           NEXT_PUBLIC_COUNTRY_VARIANT: ${{ matrix.country }}
@@ -68,8 +68,10 @@ jobs:
           build_site() {
             local destination="$RUNNER_TEMP/exports/$1"
             NEXT_PUBLIC_SITE_ORIGIN="$2" NEXT_PUBLIC_BASE_PATH="$3" npm run build
-            test -s out/uk/index.html
-            grep -Fq "href=\"$3/_next/static/css/" out/index.html
+            for page in out/index.html out/uk/index.html; do
+              grep -Fq "href=\"$3/_next/static/css/" "$page"
+              grep -Fq "src=\"$3/_next/static/chunks/" "$page"
+            done
             mv out "$destination"
           }
           mkdir -p "$RUNNER_TEMP/exports"

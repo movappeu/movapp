@@ -4,8 +4,8 @@ name: Deploy static site
 on:
   workflow_call:
     inputs:
-      # Movapp passes singpost/ for the country selector. Country repositories omit
-      # this input so the Pages URL determines which export to deploy.
+      # Movapp passes singpost/ for the country selector. Set domain for a site
+      # at the domain root. Omit this input to use the Pages URL.
       directory:
         type: string
         default: ""
